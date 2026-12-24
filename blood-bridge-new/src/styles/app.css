@@ -1,0 +1,8 @@
+:root { --red: #c8102e; --ink: #111; --bg: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+.bar { display: flex; align-items: center; gap: .6rem; padding: .75rem 1rem; border-bottom: 4px solid var(--red); }
+.logo { font-family: "Permanent Marker", cursive; font-size: 2rem; color: #000; }
+main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { color: var(--red); }
+button { background: var(--red); color: #fff; border: 0; border-radius: 8px; padding: .8rem 1.2rem; font: inherit; }
