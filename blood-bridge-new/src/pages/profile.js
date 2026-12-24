@@ -1,0 +1,43 @@
+import { supabase } from "../services/supabase.js";
+
+const GROUPS = ["Not tested", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+
+export async function profile(main, user) {
+  main.textContent = "Loading…";
+  const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+  if (error) { main.textContent = "Could not load your profile. Please reload."; return; }
+
+  main.innerHTML = `
+    <h1>My profile</h1>
+    <p>Donations: <strong id="count"></strong></p>
+    <form>
+      <label>Name<input name="full_name" maxlength="100" required></label>
+      <label>Phone<input name="phone" type="tel" maxlength="20"></label>
+      <label>Blood group<select name="blood_group">${GROUPS.map((g) => `<option>${g}</option>`).join("")}</select></label>
+      <label>Area<input name="area" maxlength="100"></label>
+      <label>Date of birth<input name="date_of_birth" type="date" min="1900-01-01"></label>
+      <label>Weight (kg)<input name="weight_kg" type="number" min="20" max="300" step="0.1"></label>
+      <label>Last donation date<input name="last_donation_date" type="date"></label>
+      <label class="check"><input name="available" type="checkbox">Available to donate</label>
+      <button>Save</button>
+      <p role="status"></p>
+    </form>`;
+
+  main.querySelector("#count").textContent = data.donation_count;
+  const form = main.querySelector("form");
+  const el = form.elements;
+  const FIELDS = ["full_name", "phone", "blood_group", "area", "date_of_birth", "weight_kg", "last_donation_date"];
+  FIELDS.forEach((k) => (el[k].value = data[k] ?? ""));
+  el.available.checked = data.available;
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const changes = Object.fromEntries(FIELDS.map((k) => [k, el[k].value.trim() || null]));
+    changes.full_name = changes.full_name ?? "";
+    changes.available = el.available.checked;
+    const status = form.querySelector("[role=status]");
+    status.textContent = "Saving…";
+    const { error } = await supabase.from("profiles").update(changes).eq("id", user.id);
+    status.textContent = error ? "Could not save. Check your entries." : "Saved.";
+  };
+}

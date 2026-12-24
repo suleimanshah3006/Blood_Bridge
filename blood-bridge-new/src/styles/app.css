@@ -6,3 +6,12 @@ body { margin: 0; font-family: system-ui, sans-serif; color: var(--ink); backgro
 main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem; }
 h1 { color: var(--red); }
 button { background: var(--red); color: #fff; border: 0; border-radius: 8px; padding: .8rem 1.2rem; font: inherit; }
+.bar { justify-content: space-between; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-weight: 700; }
+nav { display: flex; align-items: center; gap: 1rem; }
+a { color: var(--red); }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: .3rem; }
+input, select { font: inherit; padding: .7rem; border: 1px solid #999; border-radius: 8px; width: 100%; }
+.check { display: flex; align-items: center; gap: .6rem; }
+.check input { width: auto; }
