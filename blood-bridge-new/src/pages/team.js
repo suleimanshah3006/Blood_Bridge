@@ -1,0 +1,49 @@
+import { supabase } from "../services/supabase.js";
+import { requestCard, esc } from "../components/requestCard.js";
+
+export async function team(main, role) {
+  if (role === "admin") {
+    main.innerHTML = `
+      <h1>Medical team</h1>
+      <form>
+        <label>Member's email<input name="email" type="email" required></label>
+        <button value="add">Give medical role</button>
+        <button value="remove">Remove medical role</button>
+        <p role="status"></p>
+      </form>`;
+    const form = main.querySelector("form");
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const { error } = await supabase.rpc("set_medical", {
+        target_email: form.elements.email.value, is_medical: e.submitter.value === "add" });
+      form.querySelector("[role=status]").textContent = error ? error.message : "Done.";
+    };
+    return;
+  }
+
+  main.innerHTML = `<h1>Verify requests</h1><div id="queue">Loading…</div>`;
+  const queue = main.querySelector("#queue");
+
+  async function load() {
+    const { data, error } = await supabase.from("blood_requests").select("*")
+      .in("status", ["pending", "verified"]).order("needed_by");
+    if (error) { queue.textContent = "Could not load requests."; return; }
+    const button = (r, to, text) => `<button data-id="${r.id}" data-to="${to}">${text}</button>`;
+    queue.innerHTML = data.map((r) => requestCard(r, `
+      <p>Contact: <a href="tel:${esc(r.contact)}">${esc(r.contact)}</a></p>
+      <p>${esc(r.note)}</p>
+      <p>Status: <strong>${esc(r.status)}</strong></p>
+      ${r.status === "pending" ? button(r, "verified", "Verify") + " " + button(r, "cancelled", "Reject")
+        : button(r, "fulfilled", "Mark fulfilled")}`)).join("")
+      || `<p class="empty">Nothing waiting.</p>`;
+  }
+
+  queue.onclick = async (e) => {
+    const { id, to } = e.target.dataset;
+    if (!id || !confirm("Are you sure?")) return;
+    const { error } = await supabase.rpc("review_request", { request_id: id, new_status: to });
+    if (error) alert(error.message);
+    load();
+  };
+  load();
+}

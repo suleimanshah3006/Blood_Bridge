@@ -24,3 +24,7 @@ form { grid-template-columns: minmax(0, 1fr); }
 label { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; min-height: 3rem; background: #fff; color: var(--ink); }
 .check { grid-template-columns: none; }
+textarea { font: inherit; padding: .7rem; border: 1px solid #999; border-radius: 8px; width: 100%; }
+input[type="datetime-local"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; min-height: 3rem; background: #fff; color: var(--ink); }
+.card { border: 1px solid #ddd; border-left: 5px solid var(--red); border-radius: 10px; padding: .2rem 1rem 1rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.notice { padding: .8rem 1rem; border: 2px solid var(--red); border-radius: 10px; }

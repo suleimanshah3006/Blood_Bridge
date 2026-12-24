@@ -3,6 +3,8 @@ import { supabase } from "./services/supabase.js";
 import { header } from "./components/header.js";
 import { home } from "./pages/home.js";
 import { auth } from "./pages/auth.js";
+import { request } from "./pages/request.js";
+import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
 const app = document.querySelector("#app");
@@ -10,7 +12,8 @@ const app = document.querySelector("#app");
 async function render() {
   const route = location.hash.slice(1);
   const session = supabase ? (await supabase.auth.getSession()).data.session : null;
-  app.innerHTML = header(session) + "<main></main>";
+  const role = session ? (await supabase.rpc("my_role")).data : null;
+  app.innerHTML = header(session, role) + "<main></main>";
   const main = app.querySelector("main");
 
   const logout = app.querySelector("#logout");
@@ -25,7 +28,9 @@ async function render() {
   } else if (route === "profile") {
     session ? profile(main, session.user) : (location.hash = "login");
   } else if (route === "request") {
-    main.innerHTML = `<h1>Request blood</h1><p>The request form is coming next. In an emergency, contact your nearest hospital.</p><p><a href="#">Back to home</a></p>`;
+    session ? request(main, session.user) : (location.hash = "login");
+  } else if (route === "team") {
+    role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {
     auth(main, route, session);
   } else {
