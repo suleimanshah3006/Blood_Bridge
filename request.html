@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="src/styles/app.css"><title>Request blood</title></head><body>
+<div class="top"><a href="feed.html"><span class="logo" aria-hidden="true">B</span>Blood Bridge</a></div>
+<main>
+  <h1>Request blood</h1>
+  <p class="sub">Donors with your blood group near the hospital will be notified.</p>
+  <form id="form" novalidate>
+    <label for="bg">Blood group needed</label><select id="bg" required><option value="">Choose blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+    <label for="units">Units needed</label><input id="units" type="number" min="1" max="10" value="1">
+    <label for="hospital">Hospital or clinic</label><input id="hospital" required>
+    <label for="area">Area</label><input id="area">
+    <label for="urgency">How urgent is it?</label>
+    <select id="urgency"><option value="urgent">Urgent, within hours</option><option value="today" selected>Today</option><option value="this_week">This week</option></select>
+    <label for="details">Details (optional)</label><textarea id="details" rows="3" placeholder="Please do not write your home address."></textarea>
+    <label for="photo">Photo (optional)</label><input id="photo" type="file" accept="image/*">
+    <button class="btn ghost" id="loc" type="button">Use my location (at the hospital)</button>
+    <p class="note" id="locnote">Location lets us find donors nearby.</p>
+    <p class="note">The donor's transport cost is paid by the patient.</p>
+    <button class="btn" id="submit" type="submit">Post request</button>
+  </form>
+  <div id="msg" role="status"></div>
+</main>
+<script type="module" src="src/pages/request.js"></script></body></html>
