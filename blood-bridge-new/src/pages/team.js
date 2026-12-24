@@ -34,12 +34,20 @@ export async function team(main, role) {
       <p>${esc(r.note)}</p>
       <p>Status: <strong>${esc(r.status)}</strong></p>
       ${r.status === "pending" ? button(r, "verified", "Verify") + " " + button(r, "cancelled", "Reject")
-        : button(r, "fulfilled", "Mark fulfilled")}`)).join("")
+        : `<button data-donors="${r.id}">Show donors</button> ` + button(r, "fulfilled", "Mark fulfilled") + `<div></div>`}`)).join("")
       || `<p class="empty">Nothing waiting.</p>`;
   }
 
   queue.onclick = async (e) => {
-    const { id, to } = e.target.dataset;
+    const { id, to, donors } = e.target.dataset;
+    if (donors) {
+      const box = e.target.parentElement.querySelector("div");
+      const { data, error } = await supabase.rpc("medical_matches", { req: donors });
+      box.innerHTML = error ? esc(error.message) : data.map((d, i) =>
+        `<p>${i + 1}. ${esc(d.full_name)} · ${esc(d.blood_group)} · ${esc(d.area ?? "no area")}${d.km === null ? "" : ` · ${d.km} km`}
+         · ${esc(d.response ?? "no answer")}${d.phone ? ` · ${esc(d.phone)}` : ""}</p>`).join("") || "<p>No matching donors yet.</p>";
+      return;
+    }
     if (!id || !confirm("Are you sure?")) return;
     const { error } = await supabase.rpc("review_request", { request_id: id, new_status: to });
     if (error) alert(error.message);

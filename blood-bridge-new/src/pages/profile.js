@@ -1,5 +1,7 @@
 import { supabase } from "../services/supabase.js";
 
+import { fillAreas } from "../services/areas.js";
+
 const GROUPS = ["Not tested", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
 export async function profile(main, user) {
@@ -14,7 +16,7 @@ export async function profile(main, user) {
       <label>Name<input name="full_name" maxlength="100" required></label>
       <label>Phone<input name="phone" type="tel" maxlength="20"></label>
       <label>Blood group<select name="blood_group">${GROUPS.map((g) => `<option>${g}</option>`).join("")}</select></label>
-      <label>Area<input name="area" maxlength="100"></label>
+      <label>Area<select name="area"></select></label>
       <label>Date of birth<input name="date_of_birth" type="date" min="1900-01-01"></label>
       <label>Weight (kg)<input name="weight_kg" type="number" min="20" max="300" step="0.1"></label>
       <label>Last donation date<input name="last_donation_date" type="date"></label>
@@ -29,6 +31,7 @@ export async function profile(main, user) {
   const FIELDS = ["full_name", "phone", "blood_group", "area", "date_of_birth", "weight_kg", "last_donation_date"];
   FIELDS.forEach((k) => (el[k].value = data[k] ?? ""));
   el.available.checked = data.available;
+  await fillAreas(el.area, data.area);
 
   form.onsubmit = async (e) => {
     e.preventDefault();

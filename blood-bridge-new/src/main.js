@@ -4,6 +4,7 @@ import { header } from "./components/header.js";
 import { home } from "./pages/home.js";
 import { auth } from "./pages/auth.js";
 import { request } from "./pages/request.js";
+import { matches } from "./pages/matches.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -29,6 +30,8 @@ async function render() {
     session ? profile(main, session.user) : (location.hash = "login");
   } else if (route === "request") {
     session ? request(main, session.user) : (location.hash = "login");
+  } else if (route === "matches") {
+    session ? matches(main) : (location.hash = "login");
   } else if (route === "team") {
     role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {
