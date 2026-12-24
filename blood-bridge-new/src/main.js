@@ -24,10 +24,12 @@ async function render() {
     main.textContent = "Supabase is not connected yet.";
   } else if (route === "profile") {
     session ? profile(main, session.user) : (location.hash = "login");
+  } else if (route === "request") {
+    main.innerHTML = `<h1>Request blood</h1><p>The request form is coming next. In an emergency, contact your nearest hospital.</p><p><a href="#">Back to home</a></p>`;
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {
     auth(main, route, session);
   } else {
-    home(main);
+    home(main, session);
   }
 }
 

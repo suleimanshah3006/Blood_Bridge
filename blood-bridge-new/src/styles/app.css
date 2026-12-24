@@ -15,3 +15,7 @@ label { display: grid; gap: .3rem; }
 input, select { font: inherit; padding: .7rem; border: 1px solid #999; border-radius: 8px; width: 100%; }
 .check { display: flex; align-items: center; gap: .6rem; }
 .check input { width: auto; }
+.actions { display: grid; gap: .8rem; margin: 1.5rem 0 2rem; }
+.btn { display: block; text-align: center; padding: 1.1rem; font-size: 1.15rem; font-weight: 700; border: 2px solid var(--red); border-radius: 10px; background: var(--red); color: #fff; text-decoration: none; }
+.btn.outline { background: var(--bg); color: var(--red); }
+.empty { padding: 1.5rem 1rem; border: 2px dashed #bbb; border-radius: 10px; text-align: center; }
