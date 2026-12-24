@@ -19,3 +19,8 @@ input, select { font: inherit; padding: .7rem; border: 1px solid #999; border-ra
 .btn { display: block; text-align: center; padding: 1.1rem; font-size: 1.15rem; font-weight: 700; border: 2px solid var(--red); border-radius: 10px; background: var(--red); color: #fff; text-decoration: none; }
 .btn.outline { background: var(--bg); color: var(--red); }
 .empty { padding: 1.5rem 1rem; border: 2px dashed #bbb; border-radius: 10px; text-align: center; }
+/* iPhone Safari makes date boxes wider than their column */
+form { grid-template-columns: minmax(0, 1fr); }
+label { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; min-height: 3rem; background: #fff; color: var(--ink); }
+.check { grid-template-columns: none; }
