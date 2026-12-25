@@ -1,10 +1,10 @@
 import { supabase } from "../services/supabase.js";
 import { esc } from "../components/requestCard.js";
 
-export async function feed(main, role) {
+export async function feed(main, role, start = "feed") {
   const tabs = { feed: "Feed", stories: "Stories", saved: "Saved", blocked: "Blocked",
     ...(role === "admin" ? { review: "Review", reports: "Reports" } : {}) };
-  let view = "feed";
+  let view = start;
   let posts = [];
   main.innerHTML = `
     <div class="tabs">${Object.entries(tabs).map(([k, t]) => `<button data-view="${k}">${t}</button>`).join("")}</div>

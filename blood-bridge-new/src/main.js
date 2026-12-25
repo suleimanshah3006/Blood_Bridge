@@ -1,6 +1,6 @@
 import "./styles/app.css";
 import { supabase } from "./services/supabase.js";
-import { header, updateBell } from "./components/header.js";
+import { header, updateBell, wireMenu } from "./components/header.js";
 import { home } from "./pages/home.js";
 import { auth } from "./pages/auth.js";
 import { request } from "./pages/request.js";
@@ -9,6 +9,8 @@ import { alerts } from "./pages/alerts.js";
 import { dashboard } from "./pages/dashboard.js";
 import { news } from "./pages/news.js";
 import { feed } from "./pages/feed.js";
+import { settings } from "./pages/settings.js";
+import { setTheme, getTheme } from "./services/theme.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -21,6 +23,7 @@ async function render() {
   app.innerHTML = header(session, role) + "<main></main>";
   const main = app.querySelector("main");
 
+  wireMenu(app);
   const logout = app.querySelector("#logout");
   if (logout) logout.onclick = async () => {
     await supabase.auth.signOut();
@@ -44,8 +47,10 @@ async function render() {
     session ? matches(main) : (location.hash = "login");
   } else if (route === "news") {
     news(main, role);
-  } else if (route === "feed") {
-    session ? feed(main, role) : (location.hash = "login");
+  } else if (["feed", "saved", "stories"].includes(route)) {
+    session ? feed(main, role, route) : (location.hash = "login");
+  } else if (route === "settings") {
+    session ? settings(main, session.user) : (location.hash = "login");
   } else if (route === "team") {
     role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {
@@ -55,6 +60,7 @@ async function render() {
   }
 }
 
+setTheme(getTheme());
 window.addEventListener("hashchange", render);
 setInterval(() => document.visibilityState === "visible" && updateBell(), 60000);
 supabase?.auth.onAuthStateChange((event) => {

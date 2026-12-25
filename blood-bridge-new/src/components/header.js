@@ -1,12 +1,35 @@
 import { supabase } from "../services/supabase.js";
 
+const link = (hash, text) => `<a href="#${hash}">${text}</a>`;
+
 export const header = (session, role) => `
   <header class="bar">
+    <button class="icon" id="menu-open" aria-label="Open menu">☰</button>
     <a class="brand" href="#"><span class="logo" aria-hidden="true">B</span>Blood Bridge</a>
-    <nav><a href="#news">News</a>${session
-      ? `${role === "medical" || role === "admin" ? '<a href="#team">Team</a>' : ""}<a href="#alerts" aria-label="Notifications">🔔<span id="count-badge"></span></a><a href="#feed">Feed</a><a href="#dashboard">Dashboard</a><a href="#matches">Help</a><a href="#profile">Profile</a><button id="logout">Log out</button>`
-      : '<a href="#login">Log in</a><a href="#signup">Sign up</a>'}</nav>
-  </header>`;
+    ${session
+      ? '<a class="bell" href="#alerts" aria-label="Notifications">🔔<span id="count-badge"></span></a>'
+      : '<a class="bell" href="#login">Log in</a>'}
+  </header>
+  <dialog id="menu" aria-label="Menu">
+    <button class="icon" id="menu-close" aria-label="Close menu">✕</button>
+    <nav>
+      ${link("", "Home")}
+      ${session
+        ? link("profile", "My profile") + link("dashboard", "Dashboard") + link("saved", "Saved") + link("stories", "Stories") +
+          link("feed", "Feed") + link("news", "News") + link("matches", "Help as a donor") +
+          (role === "medical" || role === "admin" ? link("team", "Team") : "") +
+          link("settings", "Settings") + '<button id="logout">Logout</button>'
+        : link("news", "News") + link("login", "Log in") + link("signup", "Sign up")}
+    </nav>
+  </dialog>`;
+
+export function wireMenu(root) {
+  const menu = root.querySelector("#menu");
+  root.querySelector("#menu-open").onclick = () => menu.showModal();
+  menu.onclick = (e) => {
+    if (e.target === menu || e.target.closest("a, #menu-close")) menu.close();
+  };
+}
 
 export async function updateBell() {
   const count = document.querySelector("#count-badge");
