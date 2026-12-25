@@ -32,3 +32,6 @@ input[type="datetime-local"] { -webkit-appearance: none; appearance: none; displ
 nav { flex-wrap: wrap; }
 .big { font-size: 1.6rem; font-weight: 700; margin: .2rem 0; }
 [hidden] { display: none !important; }
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.tabs [aria-pressed="false"] { background: var(--bg); color: var(--red); border: 2px solid var(--red); }
+.body { white-space: pre-wrap; }

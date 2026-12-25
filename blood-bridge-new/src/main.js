@@ -8,6 +8,7 @@ import { matches } from "./pages/matches.js";
 import { alerts } from "./pages/alerts.js";
 import { dashboard } from "./pages/dashboard.js";
 import { news } from "./pages/news.js";
+import { feed } from "./pages/feed.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -43,6 +44,8 @@ async function render() {
     session ? matches(main) : (location.hash = "login");
   } else if (route === "news") {
     news(main, role);
+  } else if (route === "feed") {
+    session ? feed(main, role) : (location.hash = "login");
   } else if (route === "team") {
     role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {
