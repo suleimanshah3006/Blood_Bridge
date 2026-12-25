@@ -39,13 +39,23 @@ export async function team(main, role) {
   }
 
   queue.onclick = async (e) => {
-    const { id, to, donors } = e.target.dataset;
+    const { id, to, donors, confirmReq, donor } = e.target.dataset;
+    if (donor) {
+      if (!confirm("Confirm this person has donated?")) return;
+      const { error } = await supabase.rpc("confirm_donation", { req: confirmReq, donor });
+      if (error) alert(error.message);
+      else e.target.replaceWith("Donation confirmed");
+      return;
+    }
     if (donors) {
       const box = e.target.parentElement.querySelector("div");
       const { data, error } = await supabase.rpc("medical_matches", { req: donors });
-      box.innerHTML = error ? esc(error.message) : data.map((d, i) =>
+      const accepted = (await supabase.rpc("medical_accepted", { req: donors })).data ?? [];
+      box.innerHTML = accepted.map((a) => `<p>Accepted: ${esc(a.full_name)} · ${esc(a.phone)} ${a.confirmed
+        ? "· Donation confirmed" : `<button data-confirm-req="${donors}" data-donor="${a.donor_id}">Confirm donation</button>`}</p>`).join("")
+        + (error ? esc(error.message) : data.map((d, i) =>
         `<p>${i + 1}. ${esc(d.full_name)} · ${esc(d.blood_group)} · ${esc(d.area ?? "no area")}${d.km === null ? "" : ` · ${d.km} km`}
-         · ${esc(d.response ?? "no answer")}${d.phone ? ` · ${esc(d.phone)}` : ""}</p>`).join("") || "<p>No matching donors yet.</p>";
+         · ${esc(d.response ?? "no answer")}${d.phone ? ` · ${esc(d.phone)}` : ""}</p>`).join("") || "<p>No matching donors yet.</p>");
       return;
     }
     if (!id || !confirm("Are you sure?")) return;

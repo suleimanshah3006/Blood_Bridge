@@ -28,3 +28,5 @@ textarea { font: inherit; padding: .7rem; border: 1px solid #999; border-radius:
 input[type="datetime-local"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; min-height: 3rem; background: #fff; color: var(--ink); }
 .card { border: 1px solid #ddd; border-left: 5px solid var(--red); border-radius: 10px; padding: .2rem 1rem 1rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
 .notice { padding: .8rem 1rem; border: 2px solid var(--red); border-radius: 10px; }
+#count-badge:not(:empty) { background: var(--red); color: #fff; border-radius: 1rem; padding: 0 .4rem; font-size: .8rem; }
+nav { flex-wrap: wrap; }

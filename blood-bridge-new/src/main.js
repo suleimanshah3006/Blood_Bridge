@@ -1,10 +1,11 @@
 import "./styles/app.css";
 import { supabase } from "./services/supabase.js";
-import { header } from "./components/header.js";
+import { header, updateBell } from "./components/header.js";
 import { home } from "./pages/home.js";
 import { auth } from "./pages/auth.js";
 import { request } from "./pages/request.js";
 import { matches } from "./pages/matches.js";
+import { alerts } from "./pages/alerts.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -24,12 +25,16 @@ async function render() {
     render();
   };
 
+  if (session) updateBell();
+
   if (["signup", "login", "forgot", "reset", "profile"].includes(route) && !supabase) {
     main.textContent = "Supabase is not connected yet.";
   } else if (route === "profile") {
     session ? profile(main, session.user) : (location.hash = "login");
   } else if (route === "request") {
     session ? request(main, session.user) : (location.hash = "login");
+  } else if (route === "alerts") {
+    session ? alerts(main) : (location.hash = "login");
   } else if (route === "matches") {
     session ? matches(main) : (location.hash = "login");
   } else if (route === "team") {
@@ -42,6 +47,7 @@ async function render() {
 }
 
 window.addEventListener("hashchange", render);
+setInterval(() => document.visibilityState === "visible" && updateBell(), 60000);
 supabase?.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") setTimeout(() => (location.hash = "reset"));
 });
