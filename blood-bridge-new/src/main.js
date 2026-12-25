@@ -6,6 +6,7 @@ import { auth } from "./pages/auth.js";
 import { request } from "./pages/request.js";
 import { matches } from "./pages/matches.js";
 import { alerts } from "./pages/alerts.js";
+import { dashboard } from "./pages/dashboard.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -34,7 +35,9 @@ async function render() {
   } else if (route === "request") {
     session ? request(main, session.user) : (location.hash = "login");
   } else if (route === "alerts") {
-    session ? alerts(main) : (location.hash = "login");
+    session ? alerts(main, session.user) : (location.hash = "login");
+  } else if (route === "dashboard") {
+    session ? dashboard(main, session.user) : (location.hash = "login");
   } else if (route === "matches") {
     session ? matches(main) : (location.hash = "login");
   } else if (route === "team") {

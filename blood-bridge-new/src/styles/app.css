@@ -30,3 +30,5 @@ input[type="datetime-local"] { -webkit-appearance: none; appearance: none; displ
 .notice { padding: .8rem 1rem; border: 2px solid var(--red); border-radius: 10px; }
 #count-badge:not(:empty) { background: var(--red); color: #fff; border-radius: 1rem; padding: 0 .4rem; font-size: .8rem; }
 nav { flex-wrap: wrap; }
+.big { font-size: 1.6rem; font-weight: 700; margin: .2rem 0; }
+[hidden] { display: none !important; }
