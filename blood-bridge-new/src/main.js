@@ -7,6 +7,7 @@ import { request } from "./pages/request.js";
 import { matches } from "./pages/matches.js";
 import { alerts } from "./pages/alerts.js";
 import { dashboard } from "./pages/dashboard.js";
+import { news } from "./pages/news.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -28,7 +29,7 @@ async function render() {
 
   if (session) updateBell();
 
-  if (["signup", "login", "forgot", "reset", "profile"].includes(route) && !supabase) {
+  if (["signup", "login", "forgot", "reset", "profile", "news"].includes(route) && !supabase) {
     main.textContent = "Supabase is not connected yet.";
   } else if (route === "profile") {
     session ? profile(main, session.user) : (location.hash = "login");
@@ -40,6 +41,8 @@ async function render() {
     session ? dashboard(main, session.user) : (location.hash = "login");
   } else if (route === "matches") {
     session ? matches(main) : (location.hash = "login");
+  } else if (route === "news") {
+    news(main, role);
   } else if (route === "team") {
     role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {
