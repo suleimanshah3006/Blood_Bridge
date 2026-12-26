@@ -18,6 +18,7 @@ import { audioButton } from "./components/audioButton.js";
 import { legal } from "./pages/legal.js";
 import { blood } from "./pages/blood.js";
 import { bottomBar } from "./components/bottomBar.js";
+import { messages, chat } from "./pages/messages.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -76,6 +77,10 @@ async function show() {
     legal(main, route);
   } else if (route === "blood") {
     blood(main, session);
+  } else if (route === "messages") {
+    session ? messages(main) : (location.hash = "login");
+  } else if (route.startsWith("chat-")) {
+    session ? chat(main, route.slice(5)) : (location.hash = "login");
   } else if (route === "team") {
     role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {

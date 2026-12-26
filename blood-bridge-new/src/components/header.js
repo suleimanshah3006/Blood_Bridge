@@ -10,7 +10,7 @@ export const header = (session, role) => `
     <a class="brand" href="#"><span class="logo" aria-hidden="true">B</span>Blood Bridge</a>
     <button class="icon lang" id="lang" data-raw>${lang === "bn" ? "English" : "বাংলা"}</button>
     ${session
-      ? '<a class="bell" href="#alerts" aria-label="Notifications">🔔<span id="count-badge"></span></a>'
+      ? '<a class="bell" href="#messages" aria-label="Messages">💬<span id="chat-badge"></span></a><a class="bell" href="#alerts" aria-label="Notifications">🔔<span id="count-badge"></span></a>'
       : '<a class="bell" href="#login">Log in</a>'}
   </header>
   <dialog id="menu" aria-label="Menu">
@@ -38,6 +38,10 @@ export function wireMenu(root) {
 }
 
 export async function updateBell() {
+  supabase.rpc("my_chats").then(({ data }) => {
+    const badge = document.querySelector("#chat-badge");
+    if (badge) badge.textContent = (data ?? []).reduce((n, c) => n + Number(c.unread), 0) || "";
+  });
   const count = document.querySelector("#count-badge");
   if (!count) return;
   const { data, error } = await supabase.rpc("my_notifications");

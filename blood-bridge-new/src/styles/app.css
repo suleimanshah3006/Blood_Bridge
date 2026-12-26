@@ -28,7 +28,7 @@ textarea { font: inherit; padding: .7rem; border: 1px solid #999; border-radius:
 input[type="datetime-local"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; min-height: 3rem; background: #fff; color: var(--ink); }
 .card { border: 1px solid #ddd; border-left: 5px solid var(--red); border-radius: 10px; padding: .2rem 1rem 1rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
 .notice { padding: .8rem 1rem; border: 2px solid var(--red); border-radius: 10px; }
-#count-badge:not(:empty) { background: var(--red); color: #fff; border-radius: 1rem; padding: 0 .4rem; font-size: .8rem; }
+#chat-badge:not(:empty), #count-badge:not(:empty) { background: var(--red); color: #fff; border-radius: 1rem; padding: 0 .4rem; font-size: .8rem; }
 nav { flex-wrap: wrap; }
 .big { font-size: 1.6rem; font-weight: 700; margin: .2rem 0; }
 [hidden] { display: none !important; }
@@ -97,3 +97,10 @@ main.wide { max-width: 80rem; }
   .side { display: block; position: sticky; top: 5rem; }
   .home aside { order: 3; }
 }
+.react { display: flex; gap: .5rem; flex-wrap: wrap; }
+.react button { background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: .4rem .9rem; }
+.react button[aria-pressed="true"] { border-color: var(--red); color: var(--link); font-weight: 700; }
+.chat { display: grid; gap: .2rem; padding: .8rem 1rem; text-decoration: none; color: var(--ink); }
+.thread { display: flex; flex-direction: column; margin-bottom: 1rem; }
+.msg { align-self: flex-start; max-width: 80%; margin: .2rem 0; padding: .5rem .8rem; border-radius: 1rem; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.msg.mine { align-self: flex-end; background: var(--red); color: #fff; border-color: var(--red); }

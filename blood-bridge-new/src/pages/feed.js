@@ -1,4 +1,5 @@
 import { supabase } from "../services/supabase.js";
+import { postSocial } from "../components/postSocial.js";
 import { esc } from "../components/requestCard.js";
 
 export async function feed(main, role, start = "feed") {
@@ -38,6 +39,7 @@ export async function feed(main, role, start = "feed") {
              ["report", "Report", !p.mine], ["block", "Block", !p.mine], ["approve", "Approve", view === "review"], ["dismiss", "Dismiss reports", view === "reports"]]
             .filter((b) => b[2]).map(([act, text]) => `<button data-act="${act}" data-id="${p.id}">${text}</button>`).join(" ")}
         </article>`).join("") || `<p class="empty">Nothing here yet.</p>`;
+    if (view !== "blocked" && data.length) postSocial(list, data);
   }
 
   main.querySelector(".tabs").onclick = (e) => {
