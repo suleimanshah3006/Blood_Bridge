@@ -25,7 +25,25 @@ export function postHead(card, m) {
       </div></div></details>
     ${m.mine ? "" : '<button data-m="no" class="close" aria-label="Hide this post">✕</button>'}`;
   card.prepend(head);
-  head.querySelector(".moved").append(...old);
+  if (m.mine) old.filter((b) => b.dataset.act === "delete").forEach((b) => b.remove());
+  head.querySelector(".moved").append(...old.filter((b) => b.isConnected));
+  if (m.mine) supabase.from("posts").select("pinned, comments_off").eq("id", m.id).single().then(({ data }) => {
+    if (!data) return;
+    const own = head.querySelector(".moved");
+    const add = (label, changes) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = async () => {
+        const { error } = await supabase.from("posts").update(changes()).eq("id", m.id);
+        if (error) return alert("That did not work. Please try again.");
+        if ("binned_at" in changes()) card.remove(); else location.reload();
+      };
+      own.append(b);
+    };
+    add(data.pinned ? "Unpin post" : "Pin post", () => ({ pinned: !data.pinned }));
+    add(data.comments_off ? "Turn comments on" : "Turn comments off", () => ({ comments_off: !data.comments_off }));
+    add("Move to bin", () => ({ binned_at: new Date().toISOString() }));
+  });
   const [first, second] = [head.querySelector(".first"), head.querySelector(".second")];
   head.addEventListener("click", async (e) => {
     const action = e.target.closest("[data-m]")?.dataset.m;

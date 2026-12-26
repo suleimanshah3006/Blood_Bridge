@@ -143,3 +143,5 @@ main.wide { max-width: 80rem; }
 .menu { position: absolute; right: 0; top: 100%; width: 17rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 16px rgb(0 0 0 / .35); padding: .4rem; z-index: 8; }
 .menu button { display: block; width: 100%; text-align: left; background: none; color: var(--ink); border: 0; padding: .6rem; }
 .menu hr { border: 0; border-top: 1px solid var(--line); }
+.tabs .main-action { flex: 1; }
+.journey .card { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: .8rem 1rem; }
