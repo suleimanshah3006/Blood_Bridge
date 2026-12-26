@@ -14,6 +14,7 @@ import { setTheme, getTheme } from "./services/theme.js";
 import { people } from "./pages/people.js";
 import { turnPushOff } from "./services/push.js";
 import { startLanguage } from "./services/i18n.js";
+import { audioButton } from "./components/audioButton.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -27,6 +28,7 @@ async function render() {
   const main = app.querySelector("main");
 
   wireMenu(app);
+  audioButton(main, route);
   const logout = app.querySelector("#logout");
   if (logout) logout.onclick = async () => {
     await turnPushOff().catch(() => {});

@@ -58,3 +58,4 @@ dialog nav { display: flex; flex-direction: column; align-items: stretch; gap: 0
 dialog nav a { padding: .8rem .4rem; color: var(--ink); text-decoration: none; font-size: 1.1rem; }
 dialog nav button { margin-top: 1rem; }
 .lang { font-size: .95rem; }
+.listen { display: block; width: calc(100% - 2rem); max-width: 38rem; margin: 1rem auto 0; }

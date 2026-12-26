@@ -1,6 +1,7 @@
 // Bangla text. A fluent speaker should check every line.
 // Left side: the English shown in the app. Right side: the Bangla.
 export const text = {
+  "▶ Listen in Rohingya": "▶ রোহিঙ্গা ভাষায় শুনুন", "Could not play the recording.": "রেকর্ডিং চালানো যায়নি।",
   "Home": "হোম", "My profile": "আমার প্রোফাইল", "Dashboard": "ড্যাশবোর্ড", "Saved": "সংরক্ষিত", "Stories": "গল্প", "Feed": "ফিড",
   "News": "সংবাদ", "Help as a donor": "রক্তদাতা হিসেবে সাহায্য করুন", "People I registered": "আমার নিবন্ধিত ব্যক্তি", "Request blood": "রক্তের অনুরোধ করুন",
   "Team": "টিম", "Settings": "সেটিংস", "Logout": "লগ আউট", "Log out": "লগ আউট", "Log in": "লগ ইন", "Sign up": "নিবন্ধন করুন",
