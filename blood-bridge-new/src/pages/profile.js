@@ -17,6 +17,8 @@ export async function profile(main, user) {
     <p id="approval"></p>
     <form>
       <label>Name<input name="full_name" maxlength="100" required></label>
+      <label>Nickname<input name="nickname" maxlength="40"></label>
+      <label>Bio<textarea name="bio" maxlength="300" rows="3"></textarea></label>
       <label>Phone<input name="phone" type="tel" maxlength="20"></label>
       <label>Blood group<select name="blood_group">${GROUPS.map((g) => `<option>${g}</option>`).join("")}</select></label>
       <label>Area<select name="area"></select></label>
@@ -35,7 +37,7 @@ export async function profile(main, user) {
     ? "You are an approved donor." : "The medical team must approve you before you get blood requests.";
   const form = main.querySelector("form");
   const el = form.elements;
-  const FIELDS = ["full_name", "phone", "blood_group", "area", "date_of_birth", "weight_kg", "last_donation_date"];
+  const FIELDS = ["full_name", "nickname", "bio", "phone", "blood_group", "area", "date_of_birth", "weight_kg", "last_donation_date"];
   FIELDS.forEach((k) => (el[k].value = data[k] ?? ""));
   el.available.checked = data.available;
   await fillAreas(el.area, data.area);

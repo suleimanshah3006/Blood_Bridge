@@ -14,6 +14,7 @@ export async function feed(main, role, start = "feed") {
       <label>Write something<textarea name="body" minlength="3" maxlength="1000" rows="3" required></textarea></label>
       <label class="check"><input type="checkbox" name="story">This is a success story (an admin checks it first)</label>
       <label class="check"><input type="checkbox" name="consent">The patient agreed to share this story</label>
+      <label class="check"><input type="checkbox" name="allow" checked>Let others save and share this</label>
       <button>Post</button>
       <p role="status"></p>
     </form>
@@ -35,7 +36,7 @@ export async function feed(main, role, start = "feed") {
       : `<article class="card">
           <p><strong>${esc(p.author || "Member")}</strong> <small>${new Date(p.created_at).toLocaleDateString()}${p.kind === "story" && !p.approved ? " · waiting for approval" : ""}</small></p>
           <p class="body">${esc(p.body)}</p>
-          ${[["save", p.saved ? "Unsave" : "Save", true], ["edit", "Edit", p.mine], ["delete", "Delete", p.mine || role === "admin"],
+          ${[["edit", "Edit", p.mine], ["delete", "Delete", p.mine || role === "admin"],
              ["report", "Report", !p.mine], ["block", "Block", !p.mine], ["approve", "Approve", view === "review"], ["dismiss", "Dismiss reports", view === "reports"]]
             .filter((b) => b[2]).map(([act, text]) => `<button data-act="${act}" data-id="${p.id}">${text}</button>`).join(" ")}
         </article>`).join("") || `<p class="empty">Nothing here yet.</p>`;
@@ -95,7 +96,7 @@ export async function feed(main, role, start = "feed") {
     if (!safe(body)) return;
     const button = form.querySelector("button");
     button.disabled = true;
-    const { error } = await supabase.from("posts").insert({ body, kind: story ? "story" : "post", consent: story });
+    const { error } = await supabase.from("posts").insert({ body, kind: story ? "story" : "post", consent: story, allow_save: form.elements.allow.checked });
     button.disabled = false;
     status.textContent = error ? (error.code === "P0001" ? error.message : "Could not post.") : story ? "Sent for approval." : "Posted.";
     if (!error) { form.reset(); view = story ? "stories" : "feed"; load(); }
