@@ -104,3 +104,6 @@ main.wide { max-width: 80rem; }
 .thread { display: flex; flex-direction: column; margin-bottom: 1rem; }
 .msg { align-self: flex-start; max-width: 80%; margin: .2rem 0; padding: .5rem .8rem; border-radius: 1rem; border: 1px solid var(--line); overflow-wrap: anywhere; }
 .msg.mine { align-self: flex-end; background: var(--red); color: #fff; border-color: var(--red); }
+.badge:not(:empty) { background: var(--red); color: #fff; border-radius: 1rem; padding: 0 .35rem; margin-left: .15rem; font-size: .7rem; }
+.bottom a { min-width: 0; font-size: .7rem; }
+@media (min-width: 52rem) { .bottom a { flex: 0 1 8rem; font-size: .8rem; } }

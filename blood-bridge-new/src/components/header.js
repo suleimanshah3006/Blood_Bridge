@@ -19,7 +19,7 @@ export const header = (session, role) => `
       ${link("", "Home")}
       ${session
         ? link("profile", "My profile") + link("dashboard", "Dashboard") + link("saved", "Saved") + link("stories", "Stories") +
-          link("feed", "Feed") + link("news", "News") + link("matches", "Help as a donor") +
+          link("feed", "Feed") + link("messages", "Messages") + link("alerts", "Notifications") + link("news", "News") + link("matches", "Help as a donor") +
           (role === "volunteer" ? link("people", "People I registered") + link("request", "Request blood") : "") +
           (role === "medical" || role === "admin" ? link("team", "Team") : "") +
           link("settings", "Settings") + '<button id="logout">Logout</button>'
@@ -40,7 +40,9 @@ export function wireMenu(root) {
 export async function updateBell() {
   supabase.rpc("my_chats").then(({ data }) => {
     const badge = document.querySelector("#chat-badge");
-    if (badge) badge.textContent = (data ?? []).reduce((n, c) => n + Number(c.unread), 0) || "";
+    const total = (data ?? []).reduce((n, c) => n + Number(c.unread), 0) || "";
+    if (badge) badge.textContent = total;
+    document.querySelectorAll(".n-chats").forEach((el) => (el.textContent = total));
   });
   const count = document.querySelector("#count-badge");
   if (!count) return;
@@ -49,5 +51,6 @@ export async function updateBell() {
   const dash = await supabase.rpc("my_dashboard").maybeSingle();
   const unread = data.filter((n) => n.unread).length + (dash.data?.reminder_new ? 1 : 0);
   count.textContent = unread || "";
+  document.querySelectorAll(".n-alerts").forEach((el) => (el.textContent = unread || ""));
   count.parentElement.setAttribute("aria-label", `Notifications, ${unread} unread`);
 }
