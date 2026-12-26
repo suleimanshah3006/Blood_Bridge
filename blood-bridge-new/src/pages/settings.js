@@ -26,6 +26,8 @@ export async function settings(main, user) {
 
   main.querySelector("#delete").onclick = async () => {
     if (prompt("This cannot be undone. Type DELETE to confirm.") !== "DELETE") return;
+    // Photos are stored separately, so remove them first.
+    await supabase.storage.from("photos").remove([`${user.id}/avatar.jpg`, `${user.id}/cover.jpg`]);
     const { error } = await supabase.rpc("delete_my_account");
     if (error) { alert(error.message); return; }
     await turnPushOff().catch(() => {});

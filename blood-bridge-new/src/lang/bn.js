@@ -18,6 +18,8 @@ export const text = {
   "Message": "বার্তা", "Messages": "বার্তাসমূহ", "Write a comment": "মন্তব্য লিখুন", "Write a message": "বার্তা লিখুন", "Send": "পাঠান", "Your private message": "আপনার ব্যক্তিগত বার্তা",
   "No messages yet. Tap Message on a post to start.": "এখনো কোনো বার্তা নেই। শুরু করতে কোনো পোস্টে বার্তা চাপুন।", "← Messages": "← বার্তাসমূহ", "Block this person?": "এই ব্যক্তিকে ব্লক করবেন?",
   "You cannot message this person": "এই ব্যক্তিকে বার্তা পাঠানো যাবে না", "This post is not available": "পোস্টটি পাওয়া যাচ্ছে না",
+  "Change cover": "কভার বদলান", "Tap a picture to change it. Only you can see your photos for now.": "বদলাতে ছবিতে চাপুন। আপাতত শুধু আপনি আপনার ছবি দেখতে পান।",
+  "My posts": "আমার পোস্ট", "My stories": "আমার গল্প", "Edit profile": "প্রোফাইল সম্পাদনা", "Post views": "পোস্ট দেখা হয়েছে", "People reached": "যতজনের কাছে পৌঁছেছে", "Donations": "রক্তদান", "Could not upload this picture.": "ছবিটি আপলোড করা যায়নি।",
   "Home": "হোম", "My profile": "আমার প্রোফাইল", "Dashboard": "ড্যাশবোর্ড", "Saved": "সংরক্ষিত", "Stories": "গল্প", "Feed": "ফিড",
   "News": "সংবাদ", "Help as a donor": "রক্তদাতা হিসেবে সাহায্য করুন", "People I registered": "আমার নিবন্ধিত ব্যক্তি", "Request blood": "রক্তের অনুরোধ করুন",
   "Team": "টিম", "Settings": "সেটিংস", "Logout": "লগ আউট", "Log out": "লগ আউট", "Log in": "লগ ইন", "Sign up": "নিবন্ধন করুন",

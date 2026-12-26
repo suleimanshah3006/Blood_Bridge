@@ -6,7 +6,6 @@ import { auth } from "./pages/auth.js";
 import { request } from "./pages/request.js";
 import { matches } from "./pages/matches.js";
 import { alerts } from "./pages/alerts.js";
-import { dashboard } from "./pages/dashboard.js";
 import { news } from "./pages/news.js";
 import { feed } from "./pages/feed.js";
 import { settings } from "./pages/settings.js";
@@ -19,8 +18,8 @@ import { legal } from "./pages/legal.js";
 import { blood } from "./pages/blood.js";
 import { bottomBar } from "./components/bottomBar.js";
 import { messages, chat } from "./pages/messages.js";
+import { me } from "./pages/me.js";
 import { team } from "./pages/team.js";
-import { profile } from "./pages/profile.js";
 
 const app = document.querySelector("#app");
 
@@ -56,13 +55,13 @@ async function show() {
   if (["signup", "login", "forgot", "reset", "profile", "news"].includes(route) && !supabase) {
     main.textContent = "Supabase is not connected yet.";
   } else if (route === "profile") {
-    session ? profile(main, session.user) : (location.hash = "login");
+    session ? me(main, session.user) : (location.hash = "login");
   } else if (route === "request") {
     session ? request(main, session.user, role) : (location.hash = "login");
   } else if (route === "alerts") {
     session ? alerts(main, session.user) : (location.hash = "login");
   } else if (route === "dashboard") {
-    session ? dashboard(main, session.user) : (location.hash = "login");
+    session ? me(main, session.user, "blood") : (location.hash = "login");
   } else if (route === "matches") {
     session ? matches(main) : (location.hash = "login");
   } else if (route === "news") {

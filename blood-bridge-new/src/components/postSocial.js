@@ -2,6 +2,7 @@ import { supabase } from "../services/supabase.js";
 import { esc } from "./requestCard.js";
 
 export async function postSocial(list, posts) {
+  supabase.rpc("record_views", { ids: posts.map((p) => p.id) }).then(() => {});
   const { data } = await supabase.rpc("post_stats", { ids: posts.map((p) => p.id) });
   for (const s of data ?? []) {
     const card = list.querySelector(`[data-id="${s.id}"]`)?.closest("article");

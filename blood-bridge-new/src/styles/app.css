@@ -112,3 +112,11 @@ main.wide { max-width: 80rem; }
 .bottom a, .bottom a[aria-current] { color: var(--ink); }
 .bottom a[aria-current] { box-shadow: inset 0 -3px 0 var(--ink); }
 .badge:not(:empty) { background: var(--ink); color: var(--bg); }
+.cover { height: 11rem; border-radius: 12px; background: linear-gradient(135deg, #c8102e, #5c0714) center / cover; display: flex; justify-content: flex-end; align-items: flex-end; padding: .6rem; }
+.pick { background: rgb(0 0 0 / .65); color: #fff; padding: .4rem .8rem; border-radius: 8px; cursor: pointer; }
+.who { display: flex; align-items: flex-end; gap: 1rem; margin-top: -2.5rem; padding-left: 1rem; }
+.face { flex: none; width: 6rem; height: 6rem; border-radius: 50%; border: 4px solid var(--bg); background: var(--red) center / cover; color: #fff; display: grid; place-items: center; font-size: 2.2rem; font-weight: 700; cursor: pointer; }
+.who h1 { margin: 0; font-size: 1.4rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .6rem; }
+.stats .card { display: grid; margin: 0; padding: .8rem; }
+.stats strong { font-size: 1.5rem; }

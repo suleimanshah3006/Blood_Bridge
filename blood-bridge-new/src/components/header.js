@@ -18,7 +18,7 @@ export const header = (session, role) => `
     <nav>
       ${link("", "Home")}
       ${session
-        ? link("profile", "My profile") + link("dashboard", "Dashboard") + link("saved", "Saved") + link("stories", "Stories") +
+        ? link("profile", "My profile") + link("saved", "Saved") + link("stories", "Stories") +
           link("feed", "Feed") + link("messages", "Messages") + link("alerts", "Notifications") + link("news", "News") + link("matches", "Help as a donor") +
           (role === "volunteer" ? link("people", "People I registered") + link("request", "Request blood") : "") +
           (role === "medical" || role === "admin" ? link("team", "Team") : "") +
