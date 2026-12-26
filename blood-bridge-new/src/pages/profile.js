@@ -14,6 +14,7 @@ export async function profile(main, user) {
   main.innerHTML = `
     <h1>My profile</h1>
     <p>Donations: <strong id="count"></strong></p>
+    <p id="approval"></p>
     <form>
       <label>Name<input name="full_name" maxlength="100" required></label>
       <label>Phone<input name="phone" type="tel" maxlength="20"></label>
@@ -30,6 +31,8 @@ export async function profile(main, user) {
   if (data.blood_group === "Not tested") testRequest(main.querySelector("#test"));
 
   main.querySelector("#count").textContent = data.donation_count;
+  main.querySelector("#approval").textContent = data.donor_verified
+    ? "You are an approved donor." : "The medical team must approve you before you get blood requests.";
   const form = main.querySelector("form");
   const el = form.elements;
   const FIELDS = ["full_name", "phone", "blood_group", "area", "date_of_birth", "weight_kg", "last_donation_date"];
@@ -45,6 +48,6 @@ export async function profile(main, user) {
     const status = form.querySelector("[role=status]");
     status.textContent = "Saving…";
     const { error } = await supabase.from("profiles").update(changes).eq("id", user.id);
-    status.textContent = error ? "Could not save. Check your entries." : "Saved.";
+    status.textContent = error ? (error.code === "P0001" ? error.message : "Could not save. Check your entries.") : "Saved.";
   };
 }

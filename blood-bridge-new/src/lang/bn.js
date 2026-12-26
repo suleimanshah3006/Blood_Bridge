@@ -4,6 +4,15 @@ export const text = {
   "▶ Listen in Rohingya": "▶ রোহিঙ্গা ভাষায় শুনুন", "Could not play the recording.": "রেকর্ডিং চালানো যায়নি।",
   "Draft": "খসড়া", "RSS feed link (optional)": "RSS ফিড লিংক (ঐচ্ছিক)", "Import headlines": "শিরোনাম আনুন", "Set feed link": "ফিড লিংক দিন",
   "Paste the RSS feed link": "RSS ফিড লিংক পেস্ট করুন", "The feed link must start with https://": "ফিড লিংক https:// দিয়ে শুরু হতে হবে", "Could not import this feed.": "এই ফিড আনা যায়নি।",
+  "Donor approval": "রক্তদাতা অনুমোদন", "Check the person and their blood test before you approve.": "অনুমোদনের আগে ব্যক্তি ও তাঁর রক্ত পরীক্ষা যাচাই করুন।",
+  "Approve donor": "রক্তদাতা অনুমোদন দিন", "Remove approval": "অনুমোদন বাতিল করুন", "No donors waiting.": "কোনো রক্তদাতা অপেক্ষায় নেই।", "Alert more donors": "আরও রক্তদাতাকে জানান", "Dismiss reports": "অভিযোগ খারিজ করুন",
+  "You are an approved donor.": "আপনি অনুমোদিত রক্তদাতা।", "The medical team must approve you before you get blood requests.": "রক্তের অনুরোধ পেতে মেডিকেল টিমের অনুমোদন লাগবে।",
+  "I am 18 or older and agree to the terms": "আমার বয়স ১৮ বা তার বেশি এবং আমি শর্তে রাজি", "Terms": "শর্তাবলি", "Privacy": "গোপনীয়তা",
+  "The connection is slow or lost.": "ইন্টারনেট ধীর বা বিচ্ছিন্ন।", "Try again": "আবার চেষ্টা করুন", "Could not load areas. Tap to retry.": "এলাকা লোড হয়নি। আবার চেষ্টা করতে চাপুন।",
+  "Your checked blood group can only be changed by the medical team": "যাচাই করা রক্তের গ্রুপ শুধু মেডিকেল টিম বদলাতে পারবে", "The date cannot be earlier than your confirmed donation": "তারিখটি নিশ্চিত রক্তদানের আগের হতে পারবে না",
+  "You have too many open requests": "আপনার অনেকগুলো অনুরোধ চলমান আছে", "You have reached the daily post limit": "আজকের পোস্টের সীমা শেষ",
+  "Another medical user must verify your request": "আপনার অনুরোধ অন্য মেডিকেল কর্মী যাচাই করবেন", "Another medical user must approve you": "অন্য মেডিকেল কর্মী আপনাকে অনুমোদন দেবেন",
+  "This donor cannot be approved": "এই রক্তদাতাকে অনুমোদন দেওয়া যাবে না", "Medical team only": "শুধু মেডিকেল টিমের জন্য", "Admin only": "শুধু অ্যাডমিনের জন্য", "This change is not allowed": "এই পরিবর্তন করা যাবে না", "Cannot cancel this request": "এই অনুরোধ বাতিল করা যাবে না",
   "Home": "হোম", "My profile": "আমার প্রোফাইল", "Dashboard": "ড্যাশবোর্ড", "Saved": "সংরক্ষিত", "Stories": "গল্প", "Feed": "ফিড",
   "News": "সংবাদ", "Help as a donor": "রক্তদাতা হিসেবে সাহায্য করুন", "People I registered": "আমার নিবন্ধিত ব্যক্তি", "Request blood": "রক্তের অনুরোধ করুন",
   "Team": "টিম", "Settings": "সেটিংস", "Logout": "লগ আউট", "Log out": "লগ আউট", "Log in": "লগ ইন", "Sign up": "নিবন্ধন করুন",
@@ -84,6 +93,7 @@ export const text = {
 
 // Lines that contain a number, date or name. $1 and $2 keep that part.
 export const patterns = [
+  [/^More donors alerted: (\d+)$/, "আরও $1 জন রক্তদাতাকে জানানো হয়েছে"],
   [/^New drafts: (\d+)$/, "নতুন খসড়া: $1"],
   [/^(.+) unit\(s\)$/, "$1 ব্যাগ"],
   [/^Needed by (.+)$/, "$1-এর মধ্যে লাগবে"],

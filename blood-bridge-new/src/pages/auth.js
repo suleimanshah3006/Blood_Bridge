@@ -4,7 +4,7 @@ const email = `<label>Email<input name="email" type="email" autocomplete="email"
 const password = (auto) => `<label>Password<input name="password" type="password" minlength="8" autocomplete="${auto}" required></label>`;
 
 const VIEWS = {
-  signup: ["Sign up", `<label>Name<input name="name" autocomplete="name" maxlength="100" required></label>${email}${password("new-password")}`],
+  signup: ["Sign up", `<label>Name<input name="name" autocomplete="name" maxlength="100" required></label>${email}${password("new-password")}<label class="check"><input type="checkbox" name="agree" required>I am 18 or older and agree to the terms</label><a href="#terms">Terms</a><a href="#privacy">Privacy</a>`],
   login: ["Log in", email + password("current-password") + `<a href="#forgot">Forgot password?</a>`],
   forgot: ["Reset password", email],
   reset: ["New password", password("new-password")],

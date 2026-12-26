@@ -15,12 +15,23 @@ import { people } from "./pages/people.js";
 import { turnPushOff } from "./services/push.js";
 import { startLanguage } from "./services/i18n.js";
 import { audioButton } from "./components/audioButton.js";
+import { legal } from "./pages/legal.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
 const app = document.querySelector("#app");
 
 async function render() {
+  if (!app.firstChild) app.innerHTML = '<p class="empty">Loading…</p>';
+  try {
+    await show();
+  } catch {
+    app.innerHTML = '<p class="empty">The connection is slow or lost.</p><button id="retry">Try again</button>';
+    app.querySelector("#retry").onclick = () => location.reload();
+  }
+}
+
+async function show() {
   const route = location.hash.slice(1);
   const session = supabase ? (await supabase.auth.getSession()).data.session : null;
   const role = session ? (await supabase.rpc("my_role")).data : null;
@@ -59,6 +70,8 @@ async function render() {
     session ? settings(main, session.user) : (location.hash = "login");
   } else if (route === "people") {
     role === "volunteer" ? people(main) : (location.hash = "");
+  } else if (route === "privacy" || route === "terms") {
+    legal(main, route);
   } else if (route === "team") {
     role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {

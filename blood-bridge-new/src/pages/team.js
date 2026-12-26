@@ -1,5 +1,6 @@
 import { supabase } from "../services/supabase.js";
 import { testQueue, adminExtras } from "../components/teamExtras.js";
+import { donorQueue } from "../components/donorQueue.js";
 import { requestCard, esc } from "../components/requestCard.js";
 
 export async function team(main, role) {
@@ -25,7 +26,8 @@ export async function team(main, role) {
     return;
   }
 
-  main.innerHTML = `<h1>Verify requests</h1><div id="queue">Loading…</div><div id="tests"></div>`;
+  main.innerHTML = `<h1>Verify requests</h1><div id="queue">Loading…</div><div id="donors"></div><div id="tests"></div>`;
+  donorQueue(main.querySelector("#donors"));
   testQueue(main.querySelector("#tests"));
   const queue = main.querySelector("#queue");
 
@@ -40,12 +42,17 @@ export async function team(main, role) {
       ${r.person_id ? "<p>Sent by a volunteer for a registered person</p>" : ""}
       <p>Status: <strong>${esc(r.status)}</strong></p>
       ${r.status === "pending" ? button(r, "verified", "Verify") + " " + button(r, "cancelled", "Reject")
-        : `<button data-donors="${r.id}">Show donors</button> ` + button(r, "fulfilled", "Mark fulfilled") + `<div></div>`}`)).join("")
+        : `<button data-donors="${r.id}">Show donors</button> ` + button(r, "fulfilled", "Mark fulfilled") + ` <button data-more="${r.id}">Alert more donors</button><div></div>`}`)).join("")
       || `<p class="empty">Nothing waiting.</p>`;
   }
 
   queue.onclick = async (e) => {
-    const { id, to, donors, confirmReq, donor } = e.target.dataset;
+    const { id, to, donors, confirmReq, donor, more } = e.target.dataset;
+    if (more) {
+      const { data, error } = await supabase.rpc("alert_more", { req: more });
+      alert(error ? error.message : `More donors alerted: ${data}`);
+      return;
+    }
     if (donor) {
       if (!confirm("Confirm this person has donated?")) return;
       const { error } = await supabase.rpc("confirm_donation", { req: confirmReq, donor });

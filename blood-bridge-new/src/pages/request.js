@@ -66,7 +66,7 @@ export async function request(main, user, role) {
     const { error } = await supabase.from("blood_requests").insert({
       ...f, person_id: f.person_id || null, units: Number(f.units), needed_by: when.toISOString(), note: f.note.trim() || null });
     button.disabled = false;
-    status.textContent = error ? "Could not send. Check your entries." : "Sent. It will show publicly after medical verification.";
+    status.textContent = error ? (error.code === "P0001" ? error.message : "Could not send. Check your entries.") : "Sent. It will show publicly after medical verification.";
     if (!error) { form.reset(); load(); }
   };
   load();

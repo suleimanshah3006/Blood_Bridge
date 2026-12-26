@@ -35,7 +35,7 @@ export async function feed(main, role, start = "feed") {
           <p><strong>${esc(p.author || "Member")}</strong> <small>${new Date(p.created_at).toLocaleDateString()}${p.kind === "story" && !p.approved ? " · waiting for approval" : ""}</small></p>
           <p class="body">${esc(p.body)}</p>
           ${[["save", p.saved ? "Unsave" : "Save", true], ["edit", "Edit", p.mine], ["delete", "Delete", p.mine || role === "admin"],
-             ["report", "Report", !p.mine], ["block", "Block", !p.mine], ["approve", "Approve", view === "review"]]
+             ["report", "Report", !p.mine], ["block", "Block", !p.mine], ["approve", "Approve", view === "review"], ["dismiss", "Dismiss reports", view === "reports"]]
             .filter((b) => b[2]).map(([act, text]) => `<button data-act="${act}" data-id="${p.id}">${text}</button>`).join(" ")}
         </article>`).join("") || `<p class="empty">Nothing here yet.</p>`;
   }
@@ -74,6 +74,8 @@ export async function feed(main, role, start = "feed") {
     } else if (act === "block") {
       if (!confirm("Block this person? You will not see each other's posts.")) return;
       result = await supabase.rpc("block_author", { post: id });
+    } else if (act === "dismiss") {
+      result = await supabase.rpc("dismiss_reports", { post: id });
     } else if (act === "unblock") {
       result = await supabase.rpc("unblock", { person: id });
     } else {
@@ -93,7 +95,7 @@ export async function feed(main, role, start = "feed") {
     button.disabled = true;
     const { error } = await supabase.from("posts").insert({ body, kind: story ? "story" : "post", consent: story });
     button.disabled = false;
-    status.textContent = error ? "Could not post." : story ? "Sent for approval." : "Posted.";
+    status.textContent = error ? (error.code === "P0001" ? error.message : "Could not post.") : story ? "Sent for approval." : "Posted.";
     if (!error) { form.reset(); view = story ? "stories" : "feed"; load(); }
   };
   load();

@@ -24,6 +24,7 @@ export const header = (session, role) => `
           (role === "medical" || role === "admin" ? link("team", "Team") : "") +
           link("settings", "Settings") + '<button id="logout">Logout</button>'
         : link("news", "News") + link("login", "Log in") + link("signup", "Sign up")}
+      ${link("privacy", "Privacy") + link("terms", "Terms")}
     </nav>
   </dialog>`;
 
