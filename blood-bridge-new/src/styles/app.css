@@ -123,3 +123,14 @@ main.wide { max-width: 80rem; }
 .tabs .end { margin-left: auto; }
 .acts button { font-size: .9rem; }
 .nick { margin: 0; }
+/* post action bar */
+.bar-row { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem; border-top: 1px solid var(--line); padding-top: .4rem; }
+.bar-row button, .bar-row summary { display: inline-flex; align-items: center; gap: .35rem; background: none; color: var(--ink); border: 0; padding: .5rem .7rem; cursor: pointer; }
+.bar-row button[aria-pressed="true"] { color: var(--link); font-weight: 700; }
+.bar-row [data-s="save"][aria-pressed="true"] .ico { fill: currentColor; }
+.like { position: relative; }
+.picker { position: absolute; bottom: calc(100% + .3rem); left: 0; display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 2rem; padding: .2rem; box-shadow: 0 3px 10px rgb(0 0 0 / .3); z-index: 6; }
+.bar-row .picker button { font-size: 1.7rem; padding: .2rem .35rem; }
+.picker button:hover { transform: scale(1.25); }
+.bar-row summary { list-style: none; font-size: 1.3rem; }
+.faces { margin-left: auto; }

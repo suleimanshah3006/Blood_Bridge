@@ -1,4 +1,5 @@
 import { supabase } from "../services/supabase.js";
+import { icon } from "./icons.js";
 import { esc } from "./requestCard.js";
 
 const REACTIONS = { ok: ["👍", "OK"], funny: ["😄", "Funny"], strength: ["💪", "Strength and hope"], celebrate: ["🎉", "Celebrate"], sad: ["😢", "Sad"] };
@@ -12,14 +13,22 @@ export async function postSocial(list, posts) {
     const post = posts.find((p) => p.id === s.id);
     const bar = document.createElement("div");
     const draw = () => {
-      bar.querySelector(".react").innerHTML = Object.entries(REACTIONS).map(([k, [face, label]]) =>
-        `<button data-s="react" data-kind="${k}" aria-pressed="${s.mine_reaction === k}" aria-label="${label}" title="${label}">${face} <span data-raw>${s.reactions[k] || ""}</span></button>`).join("");
-      bar.querySelector(".acts").innerHTML = `<button data-s="open">Comment <span data-raw>${s.comments || ""}</span></button>`
-        + (post.mine ? "" : `${s.allow_save || s.shared ? `<button data-s="profile">${s.shared ? "Remove from profile" : "Add to profile"}</button>` : ""}<button data-s="message">Message</button>`)
-        + (s.allow_save || post.mine ? `<button data-s="share">Share</button>` : "")
-        + (s.allow_save || post.mine || s.saved ? `<button data-s="save">${s.saved ? "Unsave" : "Save"}</button>` : "");
+      const used = Object.keys(REACTIONS).filter((k) => Number(s.reactions[k]) > 0);
+      const total = used.reduce((n, k) => n + Number(s.reactions[k]), 0);
+      const mine = REACTIONS[s.mine_reaction];
+      const more = (post.mine ? "" : (s.allow_save || s.shared ? `<button data-s="profile">${s.shared ? "Remove from profile" : "Add to profile"}</button>` : "")
+        + `<button data-s="message">Message</button>`);
+      bar.querySelector(".bar-row").innerHTML = `
+        <span class="like"><span class="picker" hidden>${Object.entries(REACTIONS).map(([k, [face, label]]) =>
+          `<button data-s="react" data-kind="${k}" aria-pressed="${s.mine_reaction === k}" aria-label="${label}" title="${label}">${face}</button>`).join("")}</span>
+          <button data-s="pick" aria-label="${mine ? mine[1] : "React"}" aria-pressed="${Boolean(mine)}">${mine ? mine[0] : icon("like")} <span data-raw>${total || ""}</span></button></span>
+        <button data-s="open" aria-label="Comment">${icon("comment")} <span data-raw>${s.comments || ""}</span></button>
+        ${s.allow_save || post.mine ? `<button data-s="share" aria-label="Share">${icon("share")}</button>` : ""}
+        ${s.allow_save || post.mine || s.saved ? `<button data-s="save" aria-pressed="${s.saved}" aria-label="${s.saved ? "Unsave" : "Save"}">${icon("saved")}</button>` : ""}
+        ${more ? `<details><summary aria-label="More">⋯</summary>${more}</details>` : ""}
+        <span class="faces" data-raw>${used.map((k) => REACTIONS[k][0]).join("")}</span>`;
     };
-    bar.innerHTML = `<p class="react"></p><p class="react acts"></p><div></div>`;
+    bar.innerHTML = `<div class="bar-row"></div><div></div>`;
     draw();
     card.append(bar);
     const box = bar.querySelector("div");
@@ -38,6 +47,7 @@ export async function postSocial(list, posts) {
       const button = e.target.closest("[data-s]");
       if (!button) return;
       const action = button.dataset.s;
+      if (action === "pick") { const picker = bar.querySelector(".picker"); picker.hidden = !picker.hidden; return; }
       if (action === "open") open();
       let result;
       if (action === "react") {
