@@ -1,3 +1,4 @@
+import { icon } from "../components/icons.js";
 import { supabase } from "../services/supabase.js";
 import { requestCard, esc } from "../components/requestCard.js";
 import { feed } from "./feed.js";
@@ -54,7 +55,7 @@ async function social(main, posts, user) {
   strip.querySelector(".new").onclick = () => open(true);
 
   main.querySelector(".side").innerHTML = `<a href="#profile"><span class="avatar" data-raw>${first(name)}</span><span data-raw>${esc(name)}</span></a>` +
-    [["blood", "🩸", "Blood"], ["dashboard", "📊", "Dashboard"], ["saved", "🔖", "Saved"], ["stories", "📖", "Stories"],
-     ["matches", "🤝", "Help as a donor"], ["news", "📰", "News"], ["settings", "⚙️", "Settings"]]
-      .map(([hash, icon, label]) => `<a href="#${hash}"><span aria-hidden="true">${icon}</span><span>${label}</span></a>`).join("");
+    [["blood", "blood", "Blood"], ["dashboard", "dashboard", "Dashboard"], ["saved", "saved", "Saved"], ["stories", "stories", "Stories"],
+     ["matches", "donor", "Help as a donor"], ["news", "news", "News"], ["settings", "settings", "Settings"]]
+      .map(([hash, name, label]) => `<a href="#${hash}">${icon(name)}<span>${label}</span></a>`).join("");
 }

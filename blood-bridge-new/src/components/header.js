@@ -10,7 +10,7 @@ export const header = (session, role) => `
     <a class="brand" href="#"><span class="logo" aria-hidden="true">B</span>Blood Bridge</a>
     <button class="icon lang" id="lang" data-raw>${lang === "bn" ? "English" : "বাংলা"}</button>
     ${session
-      ? '<a class="bell" href="#messages" aria-label="Messages">💬<span id="chat-badge"></span></a><a class="bell" href="#alerts" aria-label="Notifications">🔔<span id="count-badge"></span></a>'
+      ? ''
       : '<a class="bell" href="#login">Log in</a>'}
   </header>
   <dialog id="menu" aria-label="Menu">
@@ -45,12 +45,11 @@ export async function updateBell() {
     document.querySelectorAll(".n-chats").forEach((el) => (el.textContent = total));
   });
   const count = document.querySelector("#count-badge");
-  if (!count) return;
   const { data, error } = await supabase.rpc("my_notifications");
   if (error) return;
   const dash = await supabase.rpc("my_dashboard").maybeSingle();
   const unread = data.filter((n) => n.unread).length + (dash.data?.reminder_new ? 1 : 0);
-  count.textContent = unread || "";
+  if (count) count.textContent = unread || "";
   document.querySelectorAll(".n-alerts").forEach((el) => (el.textContent = unread || ""));
-  count.parentElement.setAttribute("aria-label", `Notifications, ${unread} unread`);
+  count?.parentElement.setAttribute("aria-label", `Notifications, ${unread} unread`);
 }
