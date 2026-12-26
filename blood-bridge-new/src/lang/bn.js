@@ -14,6 +14,7 @@ export const text = {
   "Another medical user must verify your request": "আপনার অনুরোধ অন্য মেডিকেল কর্মী যাচাই করবেন", "Another medical user must approve you": "অন্য মেডিকেল কর্মী আপনাকে অনুমোদন দেবেন",
   "This donor cannot be approved": "এই রক্তদাতাকে অনুমোদন দেওয়া যাবে না", "Medical team only": "শুধু মেডিকেল টিমের জন্য", "Admin only": "শুধু অ্যাডমিনের জন্য", "This change is not allowed": "এই পরিবর্তন করা যাবে না", "Cannot cancel this request": "এই অনুরোধ বাতিল করা যাবে না",
   "Blood": "রক্ত", "Profile": "প্রোফাইল", "Latest news": "সর্বশেষ সংবাদ", "All blood requests": "সব রক্তের অনুরোধ",
+  "What's on your mind?": "আপনি কী ভাবছেন?", "Create story": "গল্প লিখুন",
   "Home": "হোম", "My profile": "আমার প্রোফাইল", "Dashboard": "ড্যাশবোর্ড", "Saved": "সংরক্ষিত", "Stories": "গল্প", "Feed": "ফিড",
   "News": "সংবাদ", "Help as a donor": "রক্তদাতা হিসেবে সাহায্য করুন", "People I registered": "আমার নিবন্ধিত ব্যক্তি", "Request blood": "রক্তের অনুরোধ করুন",
   "Team": "টিম", "Settings": "সেটিংস", "Logout": "লগ আউট", "Log out": "লগ আউট", "Log in": "লগ ইন", "Sign up": "নিবন্ধন করুন",
