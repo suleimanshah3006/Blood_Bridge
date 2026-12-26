@@ -22,6 +22,7 @@ export async function news(main, role) {
     <form id="source">
       <label>Source name<input name="name" minlength="2" maxlength="80" required></label>
       <label>Website, like example.org<input name="domain" required></label>
+      <label>RSS feed link (optional)<input name="feed_url" type="url" maxlength="500"></label>
       <button>Approve source</button>
       <p role="status"></p>
     </form>` : ""}`;
@@ -33,7 +34,8 @@ export async function news(main, role) {
       <article class="card">
         <h3>${esc(n.title)}</h3>
         <p><small>${esc(n.source)} · ${new Date(n.published + "T00:00:00").toLocaleDateString()}</small></p>
-        <p>${esc(n.summary)}</p>
+        ${n.summary ? `<p>${esc(n.summary)}</p>` : ""}
+        ${n.approved ? "" : `<p><strong>Draft</strong></p><button data-approve="${n.id}">Approve</button>`}
         <a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">Read the original</a>
         ${admin ? `<p><button data-id="${n.id}">Delete</button></p>` : ""}
       </article>`).join("") || `<p class="empty">No news yet.</p>`;
@@ -45,12 +47,31 @@ export async function news(main, role) {
     sources.forEach((s) => select.add(new Option(s.name)));
     select.value = chosen;
     main.querySelector("#sources").innerHTML = sources.map((s) =>
-      `<p>${esc(s.name)} (${esc(s.domain)}) <button data-source="${esc(s.name)}">Remove</button></p>`).join("") || "<p>None yet.</p>";
+      `<p>${esc(s.name)} (${esc(s.domain)}) ${s.feed_url ? `<button data-import="${esc(s.name)}">Import headlines</button> ` : ""}<button data-feed="${esc(s.name)}">Set feed link</button> <button data-source="${esc(s.name)}">Remove</button></p>`).join("") || "<p>None yet.</p>";
   }
 
   if (admin) {
     main.onclick = async (e) => {
-      const { id, source } = e.target.dataset;
+      const { id, source, approve, feed, import: from } = e.target.dataset;
+      if (approve) {
+        const { error } = await supabase.from("news").update({ approved: true }).eq("id", approve);
+        if (error) alert("Could not save.");
+        return load();
+      }
+      if (feed) {
+        const address = prompt("Paste the RSS feed link");
+        if (!address) return;
+        const { error } = await supabase.from("news_sources").update({ feed_url: address.trim() }).eq("name", feed);
+        if (error) alert("The feed link must start with https://");
+        return load();
+      }
+      if (from) {
+        e.target.disabled = true;
+        const { data, error } = await supabase.functions.invoke("import-feed", { body: { source: from } });
+        e.target.disabled = false;
+        alert(error ? "Could not import this feed." : `New drafts: ${data.added}`);
+        return load();
+      }
       if (!(id || source) || !confirm("Remove this?")) return;
       const { error } = id ? await supabase.from("news").delete().eq("id", id)
         : await supabase.from("news_sources").delete().eq("name", source);
@@ -68,6 +89,7 @@ export async function news(main, role) {
     };
     submit("#item", "news", (f) => ({ ...f, title: f.title.trim(), summary: f.summary.trim(), link: f.link.trim() }));
     submit("#source", "news_sources", (f) => ({ name: f.name.trim(),
+      feed_url: f.feed_url.trim() || null,
       domain: f.domain.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "") }));
   }
   load();

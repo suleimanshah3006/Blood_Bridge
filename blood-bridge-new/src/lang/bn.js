@@ -2,6 +2,8 @@
 // Left side: the English shown in the app. Right side: the Bangla.
 export const text = {
   "▶ Listen in Rohingya": "▶ রোহিঙ্গা ভাষায় শুনুন", "Could not play the recording.": "রেকর্ডিং চালানো যায়নি।",
+  "Draft": "খসড়া", "RSS feed link (optional)": "RSS ফিড লিংক (ঐচ্ছিক)", "Import headlines": "শিরোনাম আনুন", "Set feed link": "ফিড লিংক দিন",
+  "Paste the RSS feed link": "RSS ফিড লিংক পেস্ট করুন", "The feed link must start with https://": "ফিড লিংক https:// দিয়ে শুরু হতে হবে", "Could not import this feed.": "এই ফিড আনা যায়নি।",
   "Home": "হোম", "My profile": "আমার প্রোফাইল", "Dashboard": "ড্যাশবোর্ড", "Saved": "সংরক্ষিত", "Stories": "গল্প", "Feed": "ফিড",
   "News": "সংবাদ", "Help as a donor": "রক্তদাতা হিসেবে সাহায্য করুন", "People I registered": "আমার নিবন্ধিত ব্যক্তি", "Request blood": "রক্তের অনুরোধ করুন",
   "Team": "টিম", "Settings": "সেটিংস", "Logout": "লগ আউট", "Log out": "লগ আউট", "Log in": "লগ ইন", "Sign up": "নিবন্ধন করুন",
@@ -82,6 +84,7 @@ export const text = {
 
 // Lines that contain a number, date or name. $1 and $2 keep that part.
 export const patterns = [
+  [/^New drafts: (\d+)$/, "নতুন খসড়া: $1"],
   [/^(.+) unit\(s\)$/, "$1 ব্যাগ"],
   [/^Needed by (.+)$/, "$1-এর মধ্যে লাগবে"],
   [/^About (\d+) km between area centres$/, "এলাকার কেন্দ্র থেকে প্রায় $1 কিমি"],
