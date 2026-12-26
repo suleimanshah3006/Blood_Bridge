@@ -1,4 +1,6 @@
 import { supabase } from "../services/supabase.js";
+import { appSettings } from "../components/appSettings.js";
+import { turnPushOff } from "../services/push.js";
 import { getTheme, setTheme } from "../services/theme.js";
 
 const CHOICES = { notify_matches: "Alerts when someone needs my blood", notify_accepted: "Alerts when a donor accepts my request", remind: "Remind me when I may be eligible to donate" };
@@ -11,9 +13,12 @@ export async function settings(main, user) {
     </select></label>
     <h2>Notifications</h2>
     <form id="alerts">Loading…</form>
+    <div id="app-settings"></div>
     <h2>Delete my account</h2>
     <p>This removes your profile, requests, posts and donation history. It cannot be undone.</p>
     <button id="delete">Delete my account</button>`;
+
+  appSettings(main.querySelector("#app-settings"));
 
   const theme = main.querySelector("#theme");
   theme.value = getTheme();
@@ -23,6 +28,7 @@ export async function settings(main, user) {
     if (prompt("This cannot be undone. Type DELETE to confirm.") !== "DELETE") return;
     const { error } = await supabase.rpc("delete_my_account");
     if (error) { alert(error.message); return; }
+    await turnPushOff().catch(() => {});
     await supabase.auth.signOut({ scope: "local" });
     location.hash = "";
     alert("Your account was deleted.");

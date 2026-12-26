@@ -12,6 +12,7 @@ import { feed } from "./pages/feed.js";
 import { settings } from "./pages/settings.js";
 import { setTheme, getTheme } from "./services/theme.js";
 import { people } from "./pages/people.js";
+import { turnPushOff } from "./services/push.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -27,6 +28,7 @@ async function render() {
   wireMenu(app);
   const logout = app.querySelector("#logout");
   if (logout) logout.onclick = async () => {
+    await turnPushOff().catch(() => {});
     await supabase.auth.signOut();
     location.hash = "";
     render();
