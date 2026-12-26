@@ -2,10 +2,13 @@ import { supabase } from "../services/supabase.js";
 
 const link = (hash, text) => `<a href="#${hash}">${text}</a>`;
 
+import { lang, switchLanguage } from "../services/i18n.js";
+
 export const header = (session, role) => `
   <header class="bar">
     <button class="icon" id="menu-open" aria-label="Open menu">☰</button>
     <a class="brand" href="#"><span class="logo" aria-hidden="true">B</span>Blood Bridge</a>
+    <button class="icon lang" id="lang" data-raw>${lang === "bn" ? "English" : "বাংলা"}</button>
     ${session
       ? '<a class="bell" href="#alerts" aria-label="Notifications">🔔<span id="count-badge"></span></a>'
       : '<a class="bell" href="#login">Log in</a>'}
@@ -27,6 +30,7 @@ export const header = (session, role) => `
 export function wireMenu(root) {
   const menu = root.querySelector("#menu");
   root.querySelector("#menu-open").onclick = () => menu.showModal();
+  root.querySelector("#lang").onclick = switchLanguage;
   menu.onclick = (e) => {
     if (e.target === menu || e.target.closest("a, #menu-close")) menu.close();
   };

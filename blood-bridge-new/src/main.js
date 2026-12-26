@@ -13,6 +13,7 @@ import { settings } from "./pages/settings.js";
 import { setTheme, getTheme } from "./services/theme.js";
 import { people } from "./pages/people.js";
 import { turnPushOff } from "./services/push.js";
+import { startLanguage } from "./services/i18n.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -66,6 +67,7 @@ async function render() {
 }
 
 setTheme(getTheme());
+startLanguage();
 window.addEventListener("hashchange", render);
 setInterval(() => document.visibilityState === "visible" && updateBell(), 60000);
 supabase?.auth.onAuthStateChange((event) => {

@@ -28,16 +28,19 @@ Deno.serve(async (req) => {
   }
 
   webpush.setVapidDetails(env("VAPID_SUBJECT"), env("VAPID_PUBLIC_KEY"), env("VAPID_PRIVATE_KEY"));
-  const { data } = await db.from("push_subscriptions").select("*").eq("user_id", userId);
+  const { data, error } = await db.from("push_subscriptions").select("*").eq("user_id", userId);
+  console.log("RESULT devices found:", data?.length ?? 0, error ? `database error: ${error.message}` : "");
   let sent = 0;
   for (const s of data ?? []) {
     try {
       await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, "", { TTL: 3600, urgency: "high" });
       sent++;
     } catch (e) {
-      const code = (e as { statusCode?: number }).statusCode;
+      const { statusCode: code, body: why, message } = e as { statusCode?: number; body?: string; message?: string };
+      console.log("RESULT push failed:", code ?? "no status", why || message);
       if (code === 404 || code === 410) await db.from("push_subscriptions").delete().eq("endpoint", s.endpoint);
     }
   }
+  console.log("RESULT sent:", sent);
   return reply({ sent });
 });
