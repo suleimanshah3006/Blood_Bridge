@@ -1,7 +1,7 @@
 import { supabase } from "../services/supabase.js";
 import { esc } from "./requestCard.js";
 
-const REACTIONS = { dua: ["🤲", "Prayers"], care: ["🫶", "Care"], blood: ["🩸", "Lifesaver"], strength: ["💪", "Strength"], hope: ["🌱", "Hope"] };
+const REACTIONS = { ok: ["👍", "OK"], funny: ["😄", "Funny"], strength: ["💪", "Strength and hope"], celebrate: ["🎉", "Celebrate"], sad: ["😢", "Sad"] };
 
 export async function postSocial(list, posts) {
   supabase.rpc("record_views", { ids: posts.map((p) => p.id) }).then(() => {});

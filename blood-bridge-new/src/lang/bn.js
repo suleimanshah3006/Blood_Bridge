@@ -23,6 +23,8 @@ export const text = {
   "Prayers": "দোয়া", "Care": "যত্ন", "Lifesaver": "জীবনরক্ষক", "Strength": "শক্তি", "Hope": "আশা", "Comment": "মন্তব্য", "Add to profile": "প্রোফাইলে যোগ করুন", "Remove from profile": "প্রোফাইল থেকে সরান",
   "Copied. You can paste it anywhere.": "কপি হয়েছে।", "Let others save and share this": "অন্যদের সংরক্ষণ ও শেয়ার করতে দিন", "Shared from others": "অন্যদের থেকে শেয়ার করা", "Nickname": "ডাকনাম", "Bio": "পরিচিতি",
   "The owner does not allow saving this post": "পোস্টের মালিক এটি সংরক্ষণের অনুমতি দেননি",
+  "Ok": "ঠিক আছে", "Funny": "মজার", "Strength and hope": "শক্তি ও আশা", "Celebrate": "উদযাপন", "Sad": "দুঃখিত", "Frustrated": "হতাশ", "Hostile": "বিরূপ",
+  "OK": "ঠিক আছে", "Funny": "মজার", "Strength and hope": "শক্তি ও আশা", "Celebrate": "উদযাপন", "Sad": "দুঃখিত",
   "Home": "হোম", "My profile": "আমার প্রোফাইল", "Dashboard": "ড্যাশবোর্ড", "Saved": "সংরক্ষিত", "Stories": "গল্প", "Feed": "ফিড",
   "News": "সংবাদ", "Help as a donor": "রক্তদাতা হিসেবে সাহায্য করুন", "People I registered": "আমার নিবন্ধিত ব্যক্তি", "Request blood": "রক্তের অনুরোধ করুন",
   "Team": "টিম", "Settings": "সেটিংস", "Logout": "লগ আউট", "Log out": "লগ আউট", "Log in": "লগ ইন", "Sign up": "নিবন্ধন করুন",
