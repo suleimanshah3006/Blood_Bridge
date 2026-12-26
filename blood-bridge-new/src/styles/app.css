@@ -59,3 +59,16 @@ dialog nav a { padding: .8rem .4rem; color: var(--ink); text-decoration: none; f
 dialog nav button { margin-top: 1rem; }
 .lang { font-size: .95rem; }
 .listen { display: block; width: calc(100% - 2rem); max-width: 38rem; margin: 1rem auto 0; }
+body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+.bottom { position: fixed; inset: auto 0 0 0; flex-wrap: nowrap; justify-content: space-around; background: var(--bg); border-top: 1px solid var(--line); padding: .4rem 0 calc(.4rem + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+.bottom a { display: grid; justify-items: center; flex: 1; font-size: .8rem; color: var(--ink); text-decoration: none; }
+.bottom a[aria-current] { color: var(--link); font-weight: 700; }
+main.wide { max-width: 64rem; }
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.news { display: flex; gap: .8rem; overflow-x: auto; }
+.news > * { flex: 0 0 15rem; }
+@media (min-width: 52rem) {
+  .home { grid-template-columns: minmax(0, 1fr) 18rem; align-items: start; }
+  .home aside { order: 2; }
+  .news { display: block; }
+}

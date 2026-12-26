@@ -45,11 +45,12 @@ Deno.serve(async (req) => {
   const token = (req.headers.get("Authorization") ?? "").replace("Bearer ", "");
   const user = (await db.auth.getUser(token)).data.user;
   const role = user ? (await db.from("profiles").select("role").eq("id", user.id).single()).data?.role : null;
-  if (role !== "admin") return reply({ error: "Admin only" }, 401);
+  const secret = env("HOOK_SECRET");
+  const timer = Boolean(secret) && req.headers.get("x-hook-secret") === secret;  // the hourly schedule
+  if (!timer && role !== "admin") return reply({ error: "Admin only" }, 401);
 
-  try {
-    const { source } = await req.json();
-    const { data: s } = await db.from("news_sources").select("*").eq("name", source).single();
+  const run = async (name: string, auto: boolean) => {
+    const { data: s } = await db.from("news_sources").select("*").eq("name", name).single();
     if (!s?.feed_url) throw new Error("This source has no feed link");
     const xml = new XMLParser({ ignoreAttributes: false, parseTagValue: false }).parse(await download(s.feed_url, s.domain));
     const items = [xml.rss?.channel?.item ?? xml.feed?.entry ?? xml["rdf:RDF"]?.item ?? []].flat().slice(0, 15);
@@ -61,12 +62,20 @@ Deno.serve(async (req) => {
       const date = new Date(text(item.pubDate ?? item.published ?? item.updated ?? item["dc:date"]) || Date.now());
       if (title.length < 3 || !onSite(link, s.domain) || isNaN(date.getTime())) continue;
       // Only headline, source, date and link are stored.
-      const { error } = await db.from("news").insert({ title, source: s.name, published: date.toISOString().slice(0, 10), link, approved: false });
+      const { error } = await db.from("news").insert({ title, source: s.name, published: date.toISOString().slice(0, 10), link, approved: auto });
       if (!error) added++;
       else if (error.code !== "23505") console.log("RESULT item skipped:", error.message);
     }
-    console.log("RESULT found:", items.length, "added:", added);
-    return reply({ found: items.length, added });
+    console.log("RESULT", name, "found:", items.length, "added:", added);
+    return { found: items.length, added };
+  };
+  try {
+    if (!timer) return reply(await run((await req.json()).source, false));
+    const { data } = await db.from("news_sources").select("name").not("feed_url", "is", null);
+    for (const { name } of data ?? []) {
+      await run(name, true).catch((e) => console.log("RESULT import failed:", name, e.message));
+    }
+    return reply({ ok: true });
   } catch (e) {
     console.log("RESULT import failed:", (e as Error).message);
     return reply({ error: (e as Error).message }, 400);

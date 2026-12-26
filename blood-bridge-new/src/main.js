@@ -16,6 +16,8 @@ import { turnPushOff } from "./services/push.js";
 import { startLanguage } from "./services/i18n.js";
 import { audioButton } from "./components/audioButton.js";
 import { legal } from "./pages/legal.js";
+import { blood } from "./pages/blood.js";
+import { bottomBar } from "./components/bottomBar.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -35,7 +37,7 @@ async function show() {
   const route = location.hash.slice(1);
   const session = supabase ? (await supabase.auth.getSession()).data.session : null;
   const role = session ? (await supabase.rpc("my_role")).data : null;
-  app.innerHTML = header(session, role) + "<main></main>";
+  app.innerHTML = header(session, role) + "<main></main>" + bottomBar(session, route);
   const main = app.querySelector("main");
 
   wireMenu(app);
@@ -72,12 +74,14 @@ async function show() {
     role === "volunteer" ? people(main) : (location.hash = "");
   } else if (route === "privacy" || route === "terms") {
     legal(main, route);
+  } else if (route === "blood") {
+    blood(main, session);
   } else if (route === "team") {
     role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {
     auth(main, route, session);
   } else {
-    home(main, session);
+    home(main, session, role);
   }
 }
 
