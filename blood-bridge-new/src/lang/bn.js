@@ -32,6 +32,8 @@ export const text = {
   "Verified team": "যাচাইকৃত টিম", "Hide this post": "পোস্টটি লুকান", "New comments": "নতুন মন্তব্য",
   "All posts": "সব পোস্ট", "About": "সম্পর্কে", "Bin": "বিন", "Restore": "ফিরিয়ে আনুন", "Posts here are deleted after 30 days.": "এখানের পোস্ট ৩০ দিন পর মুছে যাবে।", "Only you can see this section.": "এই অংশ শুধু আপনি দেখতে পান।", "Only you can see these numbers.": "এই সংখ্যাগুলো শুধু আপনি দেখতে পান।",
   "Add your details in Edit profile.": "প্রোফাইল সম্পাদনায় তথ্য যোগ করুন।", "Headline": "শিরোনাম পরিচয়", "Work": "কাজ", "Education": "শিক্ষা", "Website": "ওয়েবসাইট", "✔ Approved donor": "✔ অনুমোদিত রক্তদাতা", "Pin post": "পোস্ট পিন করুন", "Unpin post": "পিন সরান", "Turn comments on": "মন্তব্য চালু করুন", "Turn comments off": "মন্তব্য বন্ধ করুন", "Move to bin": "বিনে পাঠান", "Comments are turned off for this post": "এই পোস্টে মন্তব্য বন্ধ",
+  "🎥 Video": "🎥 ভিডিও", "Video (up to 20 MB)": "ভিডিও (সর্বোচ্চ ২০ এমবি)", "Everyone in this video agreed to be shown": "ভিডিওর সবাই দেখাতে রাজি হয়েছেন",
+  "The video is larger than 20 MB.": "ভিডিওটি ২০ এমবির চেয়ে বড়।", "Confirm that everyone in the video agreed.": "ভিডিওর সবাই রাজি কিনা নিশ্চিত করুন।", "Could not upload the video.": "ভিডিও আপলোড করা যায়নি।",
   "Home": "হোম", "My profile": "আমার প্রোফাইল", "Dashboard": "ড্যাশবোর্ড", "Saved": "সংরক্ষিত", "Stories": "গল্প", "Feed": "ফিড",
   "News": "সংবাদ", "Help as a donor": "রক্তদাতা হিসেবে সাহায্য করুন", "People I registered": "আমার নিবন্ধিত ব্যক্তি", "Request blood": "রক্তের অনুরোধ করুন",
   "Team": "টিম", "Settings": "সেটিংস", "Logout": "লগ আউট", "Log out": "লগ আউট", "Log in": "লগ ইন", "Sign up": "নিবন্ধন করুন",

@@ -1,3 +1,4 @@
+import { addVideo } from "../components/video.js";
 import { icon } from "../components/icons.js";
 import { supabase } from "../services/supabase.js";
 import { requestCard, esc } from "../components/requestCard.js";
@@ -47,6 +48,7 @@ async function social(main, posts, user) {
   start.innerHTML = `<div class="card composer"><a class="avatar" href="#profile" data-raw>${first(name)}</a>
     <button>What's on your mind?</button></div>`;
   start.querySelector("button").onclick = () => open(false);
+  addVideo(form, start.querySelector(".composer"));
 
   const strip = main.querySelector(".stories");
   strip.innerHTML = `<button class="story new"><span class="avatar">+</span>Create story</button>` +

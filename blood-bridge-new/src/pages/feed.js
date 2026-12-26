@@ -1,4 +1,5 @@
 import { supabase } from "../services/supabase.js";
+import { uploadVideo } from "../components/video.js";
 import { postSocial } from "../components/postSocial.js";
 import { esc } from "../components/requestCard.js";
 
@@ -96,7 +97,10 @@ export async function feed(main, role, start = "feed") {
     if (!safe(body)) return;
     const button = form.querySelector("button");
     button.disabled = true;
-    const { error } = await supabase.from("posts").insert({ body, kind: story ? "story" : "post", consent: story, allow_save: form.elements.allow.checked });
+    let video;
+    status.textContent = "Please wait…";
+    try { video = await uploadVideo(form); } catch (err) { status.textContent = err.message; button.disabled = false; return; }
+    const { error } = await supabase.from("posts").insert({ ...video, body, kind: story ? "story" : "post", consent: story, allow_save: form.elements.allow.checked });
     button.disabled = false;
     status.textContent = error ? (error.code === "P0001" ? error.message : "Could not post.") : story ? "Sent for approval." : "Posted.";
     if (!error) { form.reset(); view = story ? "stories" : "feed"; load(); }

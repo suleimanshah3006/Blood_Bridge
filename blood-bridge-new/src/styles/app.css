@@ -145,3 +145,5 @@ main.wide { max-width: 80rem; }
 .menu hr { border: 0; border-top: 1px solid var(--line); }
 .tabs .main-action { flex: 1; }
 .journey .card { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: .8rem 1rem; }
+video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; margin-bottom: .5rem; }
+.video-button { flex: none !important; border-radius: 2rem !important; }

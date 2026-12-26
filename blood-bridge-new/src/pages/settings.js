@@ -28,6 +28,8 @@ export async function settings(main, user) {
     if (prompt("This cannot be undone. Type DELETE to confirm.") !== "DELETE") return;
     // Photos are stored separately, so remove them first.
     await supabase.storage.from("photos").remove([`${user.id}/avatar.jpg`, `${user.id}/cover.jpg`]);
+    const videos = (await supabase.storage.from("videos").list(user.id, { limit: 1000 })).data ?? [];
+    if (videos.length) await supabase.storage.from("videos").remove(videos.map((v) => `${user.id}/${v.name}`));
     const { error } = await supabase.rpc("delete_my_account");
     if (error) { alert(error.message); return; }
     await turnPushOff().catch(() => {});

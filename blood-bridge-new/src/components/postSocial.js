@@ -1,5 +1,6 @@
 import { supabase } from "../services/supabase.js";
 import { postHead } from "./postHead.js";
+import { showVideos } from "./video.js";
 import { icon } from "./icons.js";
 import { esc } from "./requestCard.js";
 
@@ -88,4 +89,5 @@ export async function postSocial(list, posts, showHidden = false) {
       }
     });
   }
+  showVideos(list, posts);
 }
