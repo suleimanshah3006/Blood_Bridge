@@ -3,7 +3,10 @@ import { requestCard, esc } from "../components/requestCard.js";
 import { updateBell } from "../components/header.js";
 
 export async function alerts(main, user) {
-  main.innerHTML = `<h1>Notifications</h1><div id="alerts">Loading…</div>`;
+  main.innerHTML = `<h1>Notifications</h1><div id="alerts">Loading…</div><div id="post-alerts"></div>`;
+  supabase.rpc("my_post_alerts").then(({ data }) => {
+    main.querySelector("#post-alerts").innerHTML = (data ?? []).map((p) => `<a class="card chat" href="#post-${p.id}"><strong>New comments</strong><span class="body">${esc(p.body.slice(0, 80))}</span></a>`).join("");
+  });
   const list = main.querySelector("#alerts");
 
   async function load() {

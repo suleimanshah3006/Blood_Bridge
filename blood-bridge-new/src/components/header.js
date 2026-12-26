@@ -48,7 +48,8 @@ export async function updateBell() {
   const { data, error } = await supabase.rpc("my_notifications");
   if (error) return;
   const dash = await supabase.rpc("my_dashboard").maybeSingle();
-  const unread = data.filter((n) => n.unread).length + (dash.data?.reminder_new ? 1 : 0);
+  const followed = await supabase.rpc("my_post_alerts");
+  const unread = (followed.data?.length ?? 0) + data.filter((n) => n.unread).length + (dash.data?.reminder_new ? 1 : 0);
   if (count) count.textContent = unread || "";
   document.querySelectorAll(".n-alerts").forEach((el) => (el.textContent = unread || ""));
   count?.parentElement.setAttribute("aria-label", `Notifications, ${unread} unread`);

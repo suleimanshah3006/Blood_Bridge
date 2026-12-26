@@ -19,6 +19,7 @@ import { blood } from "./pages/blood.js";
 import { bottomBar } from "./components/bottomBar.js";
 import { messages, chat } from "./pages/messages.js";
 import { me } from "./pages/me.js";
+import { post } from "./pages/post.js";
 import { team } from "./pages/team.js";
 
 const app = document.querySelector("#app");
@@ -80,6 +81,8 @@ async function show() {
     session ? messages(main) : (location.hash = "login");
   } else if (route.startsWith("chat-")) {
     session ? chat(main, route.slice(5)) : (location.hash = "login");
+  } else if (route.startsWith("post-")) {
+    session ? post(main, route.slice(5)) : (location.hash = "login");
   } else if (route === "team") {
     role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {

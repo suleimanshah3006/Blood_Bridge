@@ -1,16 +1,21 @@
 import { supabase } from "../services/supabase.js";
+import { postHead } from "./postHead.js";
 import { icon } from "./icons.js";
 import { esc } from "./requestCard.js";
 
 const REACTIONS = { ok: ["👍", "OK"], funny: ["😄", "Funny"], strength: ["💪", "Strength and hope"], celebrate: ["🎉", "Celebrate"], sad: ["😢", "Sad"] };
 
-export async function postSocial(list, posts) {
+export async function postSocial(list, posts, showHidden = false) {
   supabase.rpc("record_views", { ids: posts.map((p) => p.id) }).then(() => {});
   const { data } = await supabase.rpc("post_extras", { ids: posts.map((p) => p.id) });
+  const meta = (await supabase.rpc("post_meta", { ids: posts.map((p) => p.id) })).data ?? [];
   for (const s of data ?? []) {
     const card = list.querySelector(`[data-id="${s.id}"]`)?.closest("article");
     if (!card) continue;
     const post = posts.find((p) => p.id === s.id);
+    const m = meta.find((x) => x.id === s.id);
+    if (m && m.interested === false && !m.mine && !showHidden) { card.remove(); continue; }
+    if (m) { post.mine = m.mine; postHead(card, m); }
     const bar = document.createElement("div");
     const draw = () => {
       const used = Object.keys(REACTIONS).filter((k) => Number(s.reactions[k]) > 0);
@@ -25,8 +30,9 @@ export async function postSocial(list, posts) {
         <button data-s="open" aria-label="Comment">${icon("comment")} <span data-raw>${s.comments || ""}</span></button>
         ${s.allow_save || post.mine ? `<button data-s="share" aria-label="Share">${icon("share")}</button>` : ""}
         ${s.allow_save || post.mine || s.saved ? `<button data-s="save" aria-pressed="${s.saved}" aria-label="${s.saved ? "Unsave" : "Save"}">${icon("saved")}</button>` : ""}
-        ${more ? `<details><summary aria-label="More">⋯</summary>${more}</details>` : ""}
         <span class="faces" data-raw>${used.map((k) => REACTIONS[k][0]).join("")}</span>`;
+      const slot = card.querySelector(".slot");
+      if (slot) slot.innerHTML = more + (s.allow_save || post.mine || s.saved ? `<button data-s="save">${s.saved ? "Unsave post" : "Save post"}</button>` : "");
     };
     bar.innerHTML = `<div class="bar-row"></div><div></div>`;
     draw();
@@ -43,7 +49,7 @@ export async function postSocial(list, posts) {
         if (error) alert(error.message); else open();
       };
     };
-    bar.onclick = async (e) => {
+    card.addEventListener("click", async (e) => {
       const button = e.target.closest("[data-s]");
       if (!button) return;
       const action = button.dataset.s;
@@ -80,6 +86,6 @@ export async function postSocial(list, posts) {
         const { data: person, error } = await supabase.rpc("send_message", { words, post: s.id });
         if (error) alert(error.message); else location.hash = `chat-${person}`;
       }
-    };
+    });
   }
 }
