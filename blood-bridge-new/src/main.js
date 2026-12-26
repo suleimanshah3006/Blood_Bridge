@@ -11,6 +11,7 @@ import { news } from "./pages/news.js";
 import { feed } from "./pages/feed.js";
 import { settings } from "./pages/settings.js";
 import { setTheme, getTheme } from "./services/theme.js";
+import { people } from "./pages/people.js";
 import { team } from "./pages/team.js";
 import { profile } from "./pages/profile.js";
 
@@ -38,7 +39,7 @@ async function render() {
   } else if (route === "profile") {
     session ? profile(main, session.user) : (location.hash = "login");
   } else if (route === "request") {
-    session ? request(main, session.user) : (location.hash = "login");
+    session ? request(main, session.user, role) : (location.hash = "login");
   } else if (route === "alerts") {
     session ? alerts(main, session.user) : (location.hash = "login");
   } else if (route === "dashboard") {
@@ -51,6 +52,8 @@ async function render() {
     session ? feed(main, role, route) : (location.hash = "login");
   } else if (route === "settings") {
     session ? settings(main, session.user) : (location.hash = "login");
+  } else if (route === "people") {
+    role === "volunteer" ? people(main) : (location.hash = "");
   } else if (route === "team") {
     role === "medical" || role === "admin" ? team(main, role) : (location.hash = "");
   } else if (["signup", "login", "forgot", "reset"].includes(route)) {

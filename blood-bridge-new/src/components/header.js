@@ -17,6 +17,7 @@ export const header = (session, role) => `
       ${session
         ? link("profile", "My profile") + link("dashboard", "Dashboard") + link("saved", "Saved") + link("stories", "Stories") +
           link("feed", "Feed") + link("news", "News") + link("matches", "Help as a donor") +
+          (role === "volunteer" ? link("people", "People I registered") + link("request", "Request blood") : "") +
           (role === "medical" || role === "admin" ? link("team", "Team") : "") +
           link("settings", "Settings") + '<button id="logout">Logout</button>'
         : link("news", "News") + link("login", "Log in") + link("signup", "Sign up")}

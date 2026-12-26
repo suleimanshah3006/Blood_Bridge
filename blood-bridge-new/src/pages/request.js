@@ -5,11 +5,12 @@ import { fillAreas } from "../services/areas.js";
 
 const GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
-export async function request(main, user) {
+export async function request(main, user, role) {
   main.innerHTML = `
     <h1>Request blood</h1>
     <p class="notice">The patient must pay the donor's transport cost.</p>
     <form>
+      <label id="for" hidden>For<select name="person_id"><option value="">Myself or my family</option></select></label>
       <label>Blood group<select name="blood_group" required><option value="">Choose</option>${GROUPS.map((g) => `<option>${g}</option>`).join("")}</select></label>
       <label>Units<input name="units" type="number" min="1" max="10" value="1" required></label>
       <label>Hospital<input name="hospital" minlength="2" maxlength="120" required></label>
@@ -28,6 +29,12 @@ export async function request(main, user) {
   const mine = main.querySelector("#mine");
 
   fillAreas(form.elements.area);
+  const names = {};
+  if (role === "volunteer") {
+    const { data } = await supabase.from("people").select("id, name").order("name");
+    (data ?? []).forEach((p) => { names[p.id] = p.name; form.elements.person_id.add(new Option(p.name, p.id)); });
+    main.querySelector("#for").hidden = false;
+  }
 
   async function load() {
     const { data, error } = await supabase.from("blood_requests").select("*")
@@ -36,7 +43,7 @@ export async function request(main, user) {
     const donors = (await supabase.rpc("accepted_donors")).data ?? [];
     const accepted = (id) => donors.filter((d) => d.request_id === id)
       .map((d) => `<p>Donor: ${esc(d.full_name)}, <a href="tel:${esc(d.phone)}">${esc(d.phone)}</a></p>`).join("");
-    mine.innerHTML = data.map((r) => requestCard(r, `<p>Status: <strong>${esc(r.status)}</strong></p>` + accepted(r.id) +
+    mine.innerHTML = data.map((r) => requestCard(r, (r.person_id ? `<p>For: ${esc(names[r.person_id] || "registered person")}</p>` : "") + `<p>Status: <strong>${esc(r.status)}</strong></p>` + accepted(r.id) +
       (["pending", "verified"].includes(r.status) ? `<button data-id="${r.id}">Cancel</button>` : ""))).join("")
       || `<p class="empty">You have no requests yet.</p>`;
   }
@@ -57,7 +64,7 @@ export async function request(main, user) {
     const button = form.querySelector("button");
     button.disabled = true;
     const { error } = await supabase.from("blood_requests").insert({
-      ...f, units: Number(f.units), needed_by: when.toISOString(), note: f.note.trim() || null });
+      ...f, person_id: f.person_id || null, units: Number(f.units), needed_by: when.toISOString(), note: f.note.trim() || null });
     button.disabled = false;
     status.textContent = error ? "Could not send. Check your entries." : "Sent. It will show publicly after medical verification.";
     if (!error) { form.reset(); load(); }

@@ -2,6 +2,8 @@ import { supabase } from "../services/supabase.js";
 
 import { fillAreas } from "../services/areas.js";
 
+import { testRequest } from "../components/testRequest.js";
+
 const GROUPS = ["Not tested", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
 export async function profile(main, user) {
@@ -23,7 +25,9 @@ export async function profile(main, user) {
       <label class="check"><input name="available" type="checkbox">Available to donate</label>
       <button>Save</button>
       <p role="status"></p>
-    </form>`;
+    </form>
+    <div id="test"></div>`;
+  if (data.blood_group === "Not tested") testRequest(main.querySelector("#test"));
 
   main.querySelector("#count").textContent = data.donation_count;
   const form = main.querySelector("form");

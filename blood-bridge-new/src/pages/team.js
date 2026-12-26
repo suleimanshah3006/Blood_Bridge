@@ -1,4 +1,5 @@
 import { supabase } from "../services/supabase.js";
+import { testQueue, adminExtras } from "../components/teamExtras.js";
 import { requestCard, esc } from "../components/requestCard.js";
 
 export async function team(main, role) {
@@ -18,10 +19,14 @@ export async function team(main, role) {
         target_email: form.elements.email.value, is_medical: e.submitter.value === "add" });
       form.querySelector("[role=status]").textContent = error ? error.message : "Done.";
     };
+    const extra = document.createElement("div");
+    main.append(extra);
+    adminExtras(extra);
     return;
   }
 
-  main.innerHTML = `<h1>Verify requests</h1><div id="queue">Loading…</div>`;
+  main.innerHTML = `<h1>Verify requests</h1><div id="queue">Loading…</div><div id="tests"></div>`;
+  testQueue(main.querySelector("#tests"));
   const queue = main.querySelector("#queue");
 
   async function load() {
@@ -32,6 +37,7 @@ export async function team(main, role) {
     queue.innerHTML = data.map((r) => requestCard(r, `
       <p>Contact: <a href="tel:${esc(r.contact)}">${esc(r.contact)}</a></p>
       <p>${esc(r.note)}</p>
+      ${r.person_id ? "<p>Sent by a volunteer for a registered person</p>" : ""}
       <p>Status: <strong>${esc(r.status)}</strong></p>
       ${r.status === "pending" ? button(r, "verified", "Verify") + " " + button(r, "cancelled", "Reject")
         : `<button data-donors="${r.id}">Show donors</button> ` + button(r, "fulfilled", "Mark fulfilled") + `<div></div>`}`)).join("")
